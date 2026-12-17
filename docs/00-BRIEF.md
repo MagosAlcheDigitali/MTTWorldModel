@@ -1,0 +1,75 @@
+# 00 · Brief — what we are building
+
+**One line.** A hidden-physics box built by the judges; an AI that learns what is inside from a
+few active probes, keeps every world that still fits, predicts probes it has never run, and says
+out loud when the data cannot decide.
+
+Track: World Model — neXus × Hackbridge 2027. Semi-final 22–24 Jan 2027, Guangzhou.
+Seats: integrator (you, DeepSeek) · `codex-a` (inference) · `codex-b` (physics).
+
+## The problem
+Someone hands you a system you cannot open: an opaque box with hidden internal structure. You may
+poke it, and every poke costs time or money. You need to predict what it will do under an
+intervention you have not tried, and to act on that prediction — install a sensor, pick a design,
+choose a route. The honest answer is sometimes: *two different insides explain everything I have
+seen, and no poke available to me separates them.*
+
+## The world (bounded on purpose)
+The box is a 2D board (`Board`, 12 × 8) with a 4 × 3 lattice of feature slots. A hidden world is a
+selection of slots filled with pegs, walls and friction cells (`WorldSpec`, grammar in
+`bbx/family.py`): 1 peg + 1 wall + 1 friction cell on distinct slots = 12 · 11 · 10 = **1 320
+worlds** for the default configuration. A judge picks one from this grammar and seals it. A probe
+launches a ball through one of 3 entry slots at one of 3 angles × 3 speeds (**27 allowed probes**).
+The sensors return exit position, exit speed and flight time, with noise. The agent never sees the
+world.
+
+That the hidden world is *inside our simulator* but *not inside our agent* is the whole point.
+
+## Four claims, in order of ambition
+| # | Claim | Measured by (docs/05-EVALUATION.md) |
+|---|---|---|
+| C1 | Active probe selection reaches a confident posterior in fewer probes than random probing | `probes_to_identify` over random / fixed / disagreement / eig |
+| C2 | Keeping a posterior over worlds predicts unseen probes more accurately than committing to one best-fit world | `counterfactual_rmse`, posterior vs `map_only` |
+| C3 | The agent distinguishes "not yet known" from "not knowable with the allowed probes", and names the one added sensor that would resolve it | `identifiability_rate`; sensor advice verified by simulation |
+| C4 | When the hidden world changes, the agent notices, says its model is invalid, re-probes and recovers | detection latency, recovery probes, false-alarm rate |
+
+**C3 is the beat nobody else will have** and the one the prior conversation called the project's
+most distinctive moment ("There are two worlds consistent with everything I observed. No available
+experiment can distinguish them. Give me one additional sensor and I can tell you which is real").
+Protect it: no tier-1 or tier-2 rung may be dropped in a way that removes it.
+
+## Why this is not a toy (the "why AI" answer)
+Every claim is a comparison under one protocol: same prior, same budget, same sensor noise, same
+hidden worlds (paired). Baselines: random probing, a fixed probe sequence, and a single-world
+MAP-only agent. Where the analytic simulator is the forward model, the AI contribution is
+**inference under limited interaction** — posterior maintenance, experiment design, identifiability,
+change detection. A learned surrogate (R-17) and an amortised posterior (R-18) are rungs with gates:
+they must beat the analytic baseline on a metric, or they are reported honestly as not winning.
+
+## What we are deliberately NOT doing
+- No arbitrary judge-drawn worlds — infinite hypothesis space, inference impossible. The grammar is the contract.
+- No GNN / Transformer / LLM stack for its own sake. Tier-3 rungs carry gates.
+- No real landslide / water-network accuracy claim from synthetic data. The real-world anchor is a
+  labelled slide (non-destructive inspection; digital-twin calibration), not a field claim.
+- No ten modules at 50%. Ship line **S2** (the 90-second demo) is the project; tiers 4–5 are garnish.
+
+## What the judge sees
+`docs/06-DEMO-90S.md`: five beats in 90 seconds — build & seal · active probes narrowing the
+posterior · predict a probe never run · "cannot distinguish; give me one sensor" · hidden change →
+notice → recover · open the box.
+
+## Evidence (filled ONLY from `docs/RESULTS.md`)
+| Claim | Metric | Value | Where |
+|---|---|---|---|
+| C1 | probes_to_identify eig vs random | — | RESULTS.md |
+| C2 | counterfactual_rmse posterior vs map_only | — | RESULTS.md |
+| C3 | identifiability_rate; advice splits the class | — | RESULTS.md |
+| C4 | detection latency; recovery probes | — | RESULTS.md |
+
+Blank is the correct state until `uv run bbx eval` has run. `uv run bbx eval` output is the only
+thing allowed into this table (docs/01-PRINCIPLES.md rule 3).
+
+## Constraints and assumptions
+- 3 people; laptops, CPU only (assumed — see `docs/08-OPEN-QUESTIONS.md` Q4).
+- ~3.5 weeks to submission-ready (assumed 10 Jan — Q1) plus the three days in Guangzhou.
+- The research phase is over. New doubts go to `docs/08-OPEN-QUESTIONS.md`, not into a redesign.

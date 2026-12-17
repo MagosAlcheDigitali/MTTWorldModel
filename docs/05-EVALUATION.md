@@ -1,0 +1,74 @@
+# 05 · Evaluation — what we measure and what would kill a claim
+
+Everything here is a definition. Definitions are frozen: changing one is a contract change (ADR).
+
+## Protocol (identical for every baseline)
+- Hidden worlds: `N` worlds drawn by `sample_family(N, rng=default_rng((seed, 0)))`; the **same**
+  worlds are used for every baseline (paired comparison).
+- Episode seed: `default_rng((seed, i))` for world `i`.
+- Budget `B` probes (default 8), the same `ProbeSpace` (27), the same `SensorConfig`, the same
+  uniform prior over the family, the same predictor (`BoardSimulator.simulate_grid`).
+- Reported as mean over N with a 95 % CI; N ≥ 30 for a quick run, N = 100 for RESULTS.md.
+- No baseline may use information another does not have. The hidden world is never shown to any of them.
+
+## Baselines
+| name | rule |
+|---|---|
+| `random` | a uniform random probe from the probe space (seeded per episode) |
+| `fixed` | a fixed cyclic sequence over the 27 probes — no adaptation |
+| `map_only` | commits to the single MAP world after each update; the posterior collapses to that world |
+| `disagreement` | argmax over probes of the predictive spread of `exit_x` under the posterior |
+| `eig` | ours: argmax expected entropy reduction of the posterior (`log2` bits) |
+
+## Metrics
+| metric | definition |
+|---|---|
+| `probes_to_identify` ↓ | first step `k` at which posterior mass on the **true world's equivalence class** ≥ 0.9; if never, `B + 1`. Mean over worlds. Use the class, not the single world — an unidentifiable world can never get 0.9 on its exact index, and that is the correct behaviour |
+| `solved@B` ↑ | fraction of worlds reaching that 0.9 mass within the budget |
+| `top1_acc` ↑ | fraction where the MAP index lies in the true equivalence class |
+| `cf_rmse_x` ↓ | 20 held-out probes (never run in the episode): RMSE of `exit_x / board.width` between the posterior-predictive mean and the noiseless truth |
+| `cf_rmse_speed` ↓ | same, for `exit_speed / probe.speed` |
+| `cf_coverage` (target 0.90) | fraction of held-out probes whose true value falls in the posterior-predictive 90 % interval |
+| `ece` ↓ | expected calibration error (10 bins) of MAP confidence `max_i w_i` against whether MAP ∈ true class |
+| `identifiability_rate` | fraction of sampled worlds whose equivalence class (27 probes, noiseless, `atol=1e-6`) has size > 1 — how often the allowed probes *cannot* pin the world down |
+| `change_detection_latency` ↓ | probes after the change until the agent flags "model invalid" (scenario `change`) |
+| `change_recovery_probes` ↓ | probes after the flag until posterior mass on the new class ≥ 0.9 |
+| `false_alarm_rate` ↓ | fraction of control episodes (no change) where the agent flags invalid |
+| `probes_to_decision` | R-19: probes until the remaining uncertainty cannot change the recommended action |
+
+`cf_rmse_*` and `cf_coverage` are the operational meaning of "predicts an unseen intervention". They
+are what makes claim C2 more than a posterior-matching exercise.
+
+## RESULTS.md table (generated — never edited by hand)
+```
+| baseline      | probes_to_identify ↓ | solved@B | top1_acc | cf_rmse_x ↓ | cf_rmse_speed ↓ | cf_coverage | ece ↓ |
+|---------------|----------------------|----------|----------|-------------|-----------------|-------------|-------|
+| random        |                      |          |          |             |                 |             |       |
+| fixed         |                      |          |          |             |                 |             |       |
+| map_only      |                      |          |          |             |                 |             |       |
+| disagreement  |                      |          |          |             |                 |             |       |
+| eig (ours)    |                      |          |          |             |                 |             |       |
+```
+Plus: `identifiability_rate` line, a `change` table (latency / recovery / false alarms), and the
+`--all` ablation table (R-20). The header of RESULTS.md records `seed`, `N`, `B`, the family
+config, and the bbx version, so a reader can tell two runs apart.
+
+## Kill criteria — what falsifies a claim (write it down, then accept it)
+| # | Observation | What we do |
+|---|---|---|
+| K1 | `eig` ≈ `random` on `probes_to_identify` (95 % CIs overlap) | drop the "fewer probes" wording from the claim; the demo becomes the identifiability + change story; the write-up reports the negative result |
+| K2 | `identifiability_rate` ≈ 0 — every world is a singleton under the 27 probes | the C3 beat is vacuous. Find a probe space / sensor mask that *does* create ambiguity (this is a legitimate design parameter, not cheating — state it) or cut C3 from the demo |
+| K3 | posterior and `map_only` have the same `cf_rmse` within CI | "keeping multiple worlds buys nothing here" — say it, and re-scope C2 to identifiability only |
+| K4 | `false_alarm_rate` high or latency > 3 probes | change detection is noise, not signal — tune the threshold or cut the beat from the 90-second script (never fake it) |
+
+The point of K1–K4 is that each claim has an experiment that could kill it *before* a judge sees it.
+A claim whose kill criterion never fired is reported with the criterion beside it.
+
+## Commands
+```
+uv run bbx eval --n-worlds 50 --budget 8 --seed 0            # quick, R-07
+uv run bbx eval --n-worlds 100 --budget 8 --seed 0 --all     # RESULTS.md, R-20
+uv run bbx eval --domain resistors                           # R-21
+uv run bbx advise --scenario ambig                           # R-12
+uv run bbx demo --scenario {mini,ambig,change,all} --seed 0  # R-06 … R-15
+```
