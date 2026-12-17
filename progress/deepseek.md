@@ -17,3 +17,6 @@
 
 2026-12-17T14:05Z SELF-SUSTAINING (ADR-0006): each seat ticks its own ladder row; PR author self-merges on green; stages 1→2→3→R-38 auto-advance on gate evidence via the STATE line; the leader keeps HOLD/CUT/PARK/REASSIGN/WRAP/DOMAIN/OPEN STAGE 4|5. Updated: AGENTS.md, docs/11-ROADMAP.md, docs/03-LADDER.md (STATE line), docs/07, docs/02, skills rung+sync, prompts 01/02/04-end, prompts/opencode p1/p2 + README, progress/README.
 2026-12-17T14:05Z STATE: user ran OpenCode p1 → R-03 and R-05 ticked [~] (stage 1 open).
+
+2026-12-17T14:25Z VERIFIED PR #1 (merge 48cc305, branch r/R-03-R-05-inference-core): bbx/belief.py + bbx/selectors.py implemented, tests/test_belief.py + tests/test_selectors.py added; `uv run pytest -q` 32 passed; bbx verify: belief/selectors implemented (7 stubs left). DONE lines are in progress/opencode.md. Tick R-03, R-05 [x]. R-11 deps relaxed to R-05 (unit tests use a stub predictor; scenario ambig waits on R-06) so the O seat can start p2 now.
+2026-12-17T14:25Z NOTE: my docs commit rebased on origin/main (PR merge); c14cb2e -> after rebase. pending push.
