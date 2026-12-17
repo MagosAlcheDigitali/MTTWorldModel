@@ -22,3 +22,5 @@
 2026-12-17T14:25Z NOTE: my docs commit rebased on origin/main (PR merge); c14cb2e -> after rebase. pending push.
 
 2026-12-17T14:40Z ASYNC note added (AGENTS.md §Async working, docs/07 §Asynchronous working, docs/11 step 1, sync + rung skills, progress/README, prompts/opencode/README): clone can lag a CLAIM/merge; fetch first; a claimed dep is BLOCKED not yours; build against main not a branch; late landings re-base keeping both rows; gate evidence counts merged [x] on origin/main; never idle for another seat.
+
+2026-12-17T14:55Z SYNC-FIRST rule added (AGENTS.md, docs/07 checkpoints ①-⑦, docs/11 step 1, rung + sync + eval-gate skills, prompts 01/02, opencode p2 + README): git fetch + git status -sb before claim/edit/PR/merge/long run/eval/tick; never merge while behind; after a pull re-read STATE line + acceptance cell; pytest before continuing.

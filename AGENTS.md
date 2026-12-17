@@ -57,6 +57,11 @@ Skills in `.agents/skills/` load on demand: `rung` (claim → branch → accepta
 Three machines, no shared clock: your clone is a snapshot, and a rung may be claimed, mid-build or
 merged while you are looking at `[ ]`. The sync slots are heartbeats, not barriers — never idle
 waiting for another seat to be at a keyboard.
+- **Sync-first, every time.** Before you claim a rung, edit a file, run a demo/eval, open a PR or
+  merge: `git fetch origin && git status -sb`. `behind N` → `git pull --rebase`. Never merge while
+  behind. After any pull that changed `docs/03-LADDER.md`, `bbx/contracts.py` or your rung's
+  acceptance cell: re-read the STATE line and the acceptance cell — the new text is the spec — then
+  `uv run pytest -q` before you continue.
 - `git fetch` (then sync) before you decide anything from the ladder. A stale clone is the usual
   reason a dep looks missing.
 - A dep that is `[ ]` in your clone may already carry a `CLAIM R-xx` line on `origin`

@@ -104,6 +104,12 @@ The three seats are on three machines with different working hours; **nothing is
 A clone is a snapshot: a rung may be claimed, half-built on a branch, or merged while you still see
 `[ ]`. Treat the sync slots as heartbeats (fetch, rebase, verify, pick), never as barriers, and never
 wait for another seat to be at a keyboard.
+- **Sync-first, every time.** `git fetch origin && git status -sb` before each of: ① claiming a rung
+  ② the first edit of a file ③ opening a PR ④ merging (it must not show `behind`) ⑤ after any long
+  agent run (> ~10 min) ⑥ before an eval/demo that writes `docs/RESULTS.md` or `demo-out/` ⑦ before
+  ticking a ladder row. If it says `behind N` → `git pull --rebase` → `uv run pytest -q` → re-read the
+  STATE line and your rung's acceptance cell (a changed acceptance cell is the new spec; a changed
+  contract invalidates your local design until you rebase).
 - **Fetch before you decide.** `git fetch origin`, then read the ladder from `origin/main` — not
   from your working copy.
 - **A claim is not a merge.** `[ ]` in your clone + a `CLAIM R-xx` line in

@@ -8,6 +8,7 @@ docs/05-EVALUATION.md (identifiability_rate) · knowledge/GLOSSARY.md · knowled
 bbx/contracts.py · bbx/identify.py · bbx/selectors.py (for the EIG definition from R-05)
 
 Do:
+0. Sync first: `git fetch origin && git status -sb`; if behind, `git pull --rebase`; re-read the STATE line and the R-11/R-12 acceptance cells.
 1. Audit bbx/identify.py and the predictor interface; list what is missing. Do not edit
    bbx/contracts.py, bbx/loop.py or docs/ — except the Status cells of your own rows (R-11, R-12) in
    docs/03-LADDER.md.

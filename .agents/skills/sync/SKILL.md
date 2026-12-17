@@ -5,6 +5,9 @@ description: Use before starting a new rung, before opening a PR, or when main h
 
 # Sync with main
 
+Sync-first is a rule, not an occasion: run steps 1–3 before you claim, before you edit, before you
+open a PR, before you merge, and after any long run — not only at the clock slots.
+
 1. `git fetch origin`
 2. On your feature branch: `git checkout main && git pull --rebase && git checkout -` then
    `git rebase main`.

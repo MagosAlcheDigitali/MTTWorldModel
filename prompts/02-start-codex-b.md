@@ -19,6 +19,7 @@ Do this now, in order. Do not ask questions before step 3; if something is still
 8. After every rung reply in exactly 5 lines: rung id · what passed · what is unverified · next rung · blocker.
 
 Hard rules — a PR that breaks one is rejected:
+- **Sync-first**: `git fetch origin && git status -sb` before you claim, edit, open a PR or merge; if it says `behind`, `git pull --rebase`, then re-read the STATE line and your acceptance cell (and `uv run pytest -q`). Never merge while behind.
 - **Work is asynchronous**: the other seats are on other machines and clocks. `git fetch` before you read the ladder; a dep that is `[ ]` in your clone may already be claimed on `origin` (`git show origin/main:progress/<seat>.md`) — that is `BLOCKED`, not yours to build. Build against `main`, never a branch (AGENTS.md §Async working).
 - You own only: bbx/sim.py, bbx/family.py, bbx/changes.py, bbx/resistors.py, tests/test_sim.py, tests/test_family.py, tests/test_changes.py. You also tick the Status cell of your own ladder rows ([ ]→[~] on claim, [~]→[x] on done) and may update the STATE line if you land a stage's last rung (docs/11 §loop). Never touch another seat's row, docs/RESULTS.md, or anyone else's files. A contract change starts as docs/adr/NNNN-*.md and the integrator lands it first.
 - `run(world, probe)` and `simulate_grid(worlds, probes)` must be deterministic and agree exactly (timeout encoding included). Noise never enters your module — only `SensorConfig.corrupt`.

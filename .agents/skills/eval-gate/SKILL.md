@@ -5,6 +5,8 @@ description: Use before reporting any number, before changing a selector or the 
 
 # eval-gate
 
+0. **Sync first.** `git fetch origin && git status -sb`; if behind, `git pull --rebase` and
+   `uv run pytest -q`. A number produced on a stale checkout is not evidence.
 1. **Regenerate, do not remember:**
    `uv run bbx eval --n-worlds 50 --budget 8 --seed 0 --out docs/RESULTS.md`
    (a rung may add `--n-worlds 100`, `--all`, `--domain resistors`, `--with-surrogate`).
