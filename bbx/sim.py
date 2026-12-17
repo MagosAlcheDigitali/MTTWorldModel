@@ -201,4 +201,9 @@ class BoardSimulator:
         return Observation(-1.0, 0.0, T_MAX, timeout=True)
 
     def simulate_grid(self, worlds: Sequence[WorldSpec], probes: Sequence[Probe]) -> np.ndarray:
-        raise NotImplementedError("R-04 (codex-b): BoardSimulator.simulate_grid")
+        """Return noiseless observation vectors in world, probe, channel order."""
+        grid = np.empty((len(worlds), len(probes), 3), dtype=np.float64)
+        for world_index, world in enumerate(worlds):
+            for probe_index, probe in enumerate(probes):
+                grid[world_index, probe_index] = self.run(world, probe).vector()
+        return grid

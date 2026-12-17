@@ -1,8 +1,10 @@
 import math
 
+import numpy as np
 import pytest
 
 from bbx.contracts import Board, Feature, Probe, ProbeSpace, WorldSpec
+from bbx.family import enumerate_family
 from bbx.sim import T_MAX, BoardSimulator
 
 
@@ -121,3 +123,36 @@ def test_side_wall_reflection_preserves_speed_and_flight_time():
     assert obs.exit_x == pytest.approx(2.0 * sim.board.width - unconstrained_x)
     assert obs.exit_speed == pytest.approx(probe.speed)
     assert obs.flight_time == pytest.approx(exit_time)
+
+
+def test_grid_matches_scalar_observations_exactly():
+    sim = BoardSimulator()
+    worlds = enumerate_family()[:100]
+    probes = ProbeSpace().probes()
+
+    grid = sim.simulate_grid(worlds, probes)
+
+    assert grid.shape == (100, 27, 3)
+    assert grid.dtype == np.float64
+    expected = np.array([[sim.run(world, probe).vector() for probe in probes] for world in worlds])
+    np.testing.assert_array_equal(grid, expected)
+
+
+def test_grid_preserves_timeout_encoding():
+    sim = BoardSimulator(Board(cols=3))
+    world = WorldSpec((Feature("wall", 4, 0.9),))
+    probe = Probe(entry=1, angle=0.0, speed=3.0)
+
+    grid = sim.simulate_grid([world], [probe])
+
+    np.testing.assert_array_equal(grid, [[[-1.0, 0.0, T_MAX]]])
+
+
+def test_grid_preserves_empty_axes():
+    sim = BoardSimulator()
+    world = WorldSpec()
+    probe = Probe(entry=0, angle=0.0, speed=3.0)
+
+    assert sim.simulate_grid([], [probe]).shape == (0, 1, 3)
+    assert sim.simulate_grid([world], []).shape == (1, 0, 3)
+    assert sim.simulate_grid([], []).shape == (0, 0, 3)
