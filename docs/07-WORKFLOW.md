@@ -68,6 +68,11 @@ Do not start a rung whose deps are `[ ]`; do not "temporarily stub" another owne
 **Tests** — nobody edits another owner's test file; nobody deletes or loosens a test.
 
 ## The opencode seat (this machine, `O`)
+*One checkout, two writers:* OpenCode works in this folder on its branch, and the integrator writes
+docs here too — so the integrator always `git checkout main` before committing docs, and never resets
+a branch that has uncommitted work. If the tree is on a feature branch when you (the integrator)
+start, switch to `main` first; after a PR merges, `git checkout main && git pull` and leave the tree
+on `main`.
 OpenCode v2.5.1, model `deepseek/deepseek-flash`, session `bbx-inference`, working dir this repo.
 Run it from PowerShell (see `prompts/opencode/README.md` for the exact command). Rules:
 one **module prompt** per run (R-03 + R-05 together = one module; OpenCode re-plans per prompt, so

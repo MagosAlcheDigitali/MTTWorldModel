@@ -24,3 +24,6 @@
 2026-12-17T14:40Z ASYNC note added (AGENTS.md §Async working, docs/07 §Asynchronous working, docs/11 step 1, sync + rung skills, progress/README, prompts/opencode/README): clone can lag a CLAIM/merge; fetch first; a claimed dep is BLOCKED not yours; build against main not a branch; late landings re-base keeping both rows; gate evidence counts merged [x] on origin/main; never idle for another seat.
 
 2026-12-17T14:55Z SYNC-FIRST rule added (AGENTS.md, docs/07 checkpoints ①-⑦, docs/11 step 1, rung + sync + eval-gate skills, prompts 01/02, opencode p2 + README): git fetch + git status -sb before claim/edit/PR/merge/long run/eval/tick; never merge while behind; after a pull re-read STATE line + acceptance cell; pytest before continuing.
+
+2026-12-17T15:05Z VERIFIED p2 branch r/R-11-R-12-identifiability (ca60bbc): bbx/identify.py implemented, tests 40 passed, bbx verify 6 stubs left; rows R-11/R-12 ticked [x] by the O seat in-branch (owner-ticks-own-row followed). Not merged yet — user merges the PR.
+2026-12-17T15:05Z FIX: the sync-first docs commit was accidentally made on top of r/R-11-R-12-identifiability (shared checkout was on that branch) — cherry-picked to main (f7c3737) and the branch reset to its origin tip ca60bbc. Docs hygiene note added to docs/07 §opencode seat: integrator always checks out main before committing docs. Checkout left on main.
