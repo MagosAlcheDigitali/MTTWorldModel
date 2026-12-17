@@ -8,3 +8,5 @@
 2026-12-17T12:10Z NOTE: from here the integrator seat writes no code. Code goes through OpenCode (O), codex-a (G), codex-b (B).
 
 2026-12-17T12:40Z ANSWERS: GPUs believed swapped (generalist 4080 / physics 3080) — either fine, stronger may run physics; pitch + learning packs allocated by expertise (ML person = AI + CS). Q11 = all three deliverables. Updated docs/08, knowledge/CONCEPTS.md, docs/09.
+
+2026-12-17T13:05Z HARDWARE CORRECTED (docs/08 Q4; ADR-0004/0005 amended): user RTX 5070 Laptop 8GB / 32GB RAM / no torch; generalist work laptop, NO GPU; physics weak laptop now + home desktop ~RTX 3070 (unconfirmed). Nothing in tiers 1-2 needs a GPU; no torch/CUDA before the MVP; R-04 timing gate now measured on the physics laptop (<10 s).

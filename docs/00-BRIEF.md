@@ -96,8 +96,10 @@ thing allowed into this table (docs/01-PRINCIPLES.md rule 3).
 
 ## Constraints and assumptions
 - 3 people: the user (ML expert) driving OpenCode (DeepSeek); a generalist (Codex); a physics
-  person (Codex). GPUs: RTX 5070, 3080, 4080 — one each (`docs/08` Q4). CPU-only until tier 3;
-  the learned-surrogate rungs (R-17/R-18) are realistic in **January**, not before the MVP.
+  person (Codex). Hardware (`docs/08` Q4): user = RTX 5070 Laptop (8 GB), generalist = work laptop
+  with no GPU, physics = weak laptop now + a home desktop (~RTX 3070). **Everything through the MVP
+  is CPU numpy** — no GPU, no torch, no CUDA installs before 28 Dec; tier-3 learned rungs are a
+  January item and train fine on the 5070 (or CPU at our scale).
 - **MVP due Mon 28 Dec 2026** → submission-ready Sun 27 Dec, freeze after (`docs/adr/0004`).
   That gives ~10 working days: tier 1 by 20 Dec, tier 2 (S2 = the demo) by 26 Dec.
 - Domain is the team's open decision: options scored in `docs/10-DOMAIN-OPTIONS.md`. The contract
