@@ -9,7 +9,7 @@ spot-checks (and the record of `GATE Sx` lines).
 | first word | when | example |
 |---|---|---|
 | `JOIN` | first sync after reading the docs | `JOIN codex-a 2026-12-18T09:02Z reading done` |
-| `CLAIM` | you start a rung | `CLAIM R-03 2026-12-18T09:05Z` |
+| `CLAIM` | you start a rung — this is how another seat (whose clone still shows `[ ]`) knows it is taken | `CLAIM R-03 2026-12-18T09:05Z` |
 | `DONE` | acceptance test passed | `DONE R-03 a1b2c3d pytest -q 24 passed` |
 | `BLOCKED` | a dep is `[ ]` | `BLOCKED R-11 waiting on R-04 (codex-b)` |
 | `SYNC` | every sync point | `SYNC 2026-12-18T12:00Z main=9f2c1aa tree=clean` |

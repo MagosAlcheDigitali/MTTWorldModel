@@ -14,7 +14,9 @@ description: Use before starting a new rung, before opening a PR, or when main h
 3. `uv sync && uv run pytest -q` — must be green. If **main itself** is red, stop and report the
    failing test; do not patch another owner's module.
 4. Append: `SYNC <UTC time> main=<short sha> tree=clean|dirty` to progress/<you>.md.
-5. **Holding no claim?** Re-read the STATE line in docs/03-LADDER.md. If the open stage changed (a
+5. **Holding no claim?** Check `git fetch origin`: a dep that is `[ ]` locally may be claimed on
+   `origin` (`git show origin/main:progress/<seat>.md`) — that is `BLOCKED … (claimed by <seat>)`,
+   not yours to build. Re-read the STATE line in docs/03-LADDER.md. If the open stage changed (a
    gate opened), its rungs are now claimable. Pick the highest one for your letter (`[ ]`, deps `[x]`),
    tick your row `[~]`, append `CLAIM R-xx <UTC>`.
 6. Reply in 5 lines: current rung · what passed · what is unverified · next rung · blocker.

@@ -53,6 +53,25 @@ Skills in `.agents/skills/` load on demand: `rung` (claim → branch → accepta
    `PARK <idea>` · `REASSIGN R-xx → <seat>` · `WRAP` · `DOMAIN: A|B` · `OPEN STAGE 4|5` · `PULL R-xx`.
    Obey them and record a `NOTE` line in your progress file.
 
+## Async working — branches land out of order
+Three machines, no shared clock: your clone is a snapshot, and a rung may be claimed, mid-build or
+merged while you are looking at `[ ]`. The sync slots are heartbeats, not barriers — never idle
+waiting for another seat to be at a keyboard.
+- `git fetch` (then sync) before you decide anything from the ladder. A stale clone is the usual
+  reason a dep looks missing.
+- A dep that is `[ ]` in your clone may already carry a `CLAIM R-xx` line on `origin`
+  (`git fetch origin && git show origin/main:progress/<their-seat>.md`). If it is claimed, it is
+  being built: log `BLOCKED R-xx waiting on R-yy (claimed by <seat>)`, take the next unblocked rung,
+  and never implement it yourself.
+- Build your acceptance against `main` (the frozen `contracts.py` is always there) — never against an
+  un-merged branch. You may read a branch (`git show origin/r/…`) but do not merge, cherry-pick or
+  duplicate it.
+- When a late branch lands: `git pull --rebase`. A ladder conflict is usually two rows' Status cells
+  edited in parallel — keep both edits; never revert another seat's tick.
+- Nothing waits: if a dep is not done, there is always other unblocked work (another rung, a review,
+  your concept rows, re-reading the demo script).
+- Gate evidence counts only rows `[x]` **on `origin/main`** (merged), never "on my branch".
+
 ## Commands
 `uv sync` · `uv run pytest` · `uv run bbx verify` · `uv run bbx demo --scenario mini --budget 6` · `uv run bbx eval --n-worlds 50 --budget 8 --seed 0`
 

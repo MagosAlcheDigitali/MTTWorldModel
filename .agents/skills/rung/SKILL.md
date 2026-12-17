@@ -9,8 +9,10 @@ description: Use when starting, working on, or finishing a rung in docs/03-LADDE
    the highest row in that stage with your owner letter, status `[ ]`, all deps `[x]`. If the top one
    is blocked, append `BLOCKED R-xx waiting on R-yy (<seat>)` to progress/<you>.md and take the next
    unblocked one. Do not claim from a closed or held stage.
-2. **Claim.** append `CLAIM R-05 <UTC time>` to progress/<you>.md, and tick **your own** row's Status
-   cell `[ ]` → `[~]` in the claim commit. Touch no other row.
+2. **Claim** (only after `git fetch origin`): append `CLAIM R-05 <UTC time>` to progress/<you>.md, and
+   tick **your own** row's Status cell `[ ]` → `[~]` in the claim commit. Touch no other row. The
+   `CLAIM` line is what tells the other seats (whose clone may still show `[ ]`) that this rung is
+   taken — so write it before you start, not after.
 3. **Branch.** `git checkout main && git pull --rebase && git checkout -b r/R-05-<slug>`
 4. **Read the acceptance cell as a spec, not a suggestion.** Read bbx/contracts.py for every type you
    touch. If the rung needs something the contract does not have: stop, write

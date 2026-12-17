@@ -20,3 +20,5 @@
 
 2026-12-17T14:25Z VERIFIED PR #1 (merge 48cc305, branch r/R-03-R-05-inference-core): bbx/belief.py + bbx/selectors.py implemented, tests/test_belief.py + tests/test_selectors.py added; `uv run pytest -q` 32 passed; bbx verify: belief/selectors implemented (7 stubs left). DONE lines are in progress/opencode.md. Tick R-03, R-05 [x]. R-11 deps relaxed to R-05 (unit tests use a stub predictor; scenario ambig waits on R-06) so the O seat can start p2 now.
 2026-12-17T14:25Z NOTE: my docs commit rebased on origin/main (PR merge); c14cb2e -> after rebase. pending push.
+
+2026-12-17T14:40Z ASYNC note added (AGENTS.md §Async working, docs/07 §Asynchronous working, docs/11 step 1, sync + rung skills, progress/README, prompts/opencode/README): clone can lag a CLAIM/merge; fetch first; a claimed dep is BLOCKED not yours; build against main not a branch; late landings re-base keeping both rows; gate evidence counts merged [x] on origin/main; never idle for another seat.

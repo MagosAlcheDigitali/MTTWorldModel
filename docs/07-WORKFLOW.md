@@ -99,6 +99,27 @@ seat does exactly this
 | docs "detailing everything" | one doc per question, the seam in one file, the numbers in one generated file | the more prose, the less of it anyone reads; a doc set that does not fit in a context window is an archive |
 | DeepSeek = cheap seat | two DeepSeek seats: **I** = docs, ladder, eval design, no code; **O** = code via OpenCode (user drives) | the user asked that Hermes stop coding; splitting review/PM from coding keeps one writer per file and puts the ML expert on the inference diff |
 
+## Asynchronous working — branches land out of order
+The three seats are on three machines with different working hours; **nothing is simultaneous**.
+A clone is a snapshot: a rung may be claimed, half-built on a branch, or merged while you still see
+`[ ]`. Treat the sync slots as heartbeats (fetch, rebase, verify, pick), never as barriers, and never
+wait for another seat to be at a keyboard.
+- **Fetch before you decide.** `git fetch origin`, then read the ladder from `origin/main` — not
+  from your working copy.
+- **A claim is not a merge.** `[ ]` in your clone + a `CLAIM R-xx` line in
+  `origin/main:progress/<seat>.md` = someone is building it. Log
+  `BLOCKED R-xx waiting on R-yy (claimed by <seat>)` and take the next unblocked rung. Do not build
+  it yourself; do not "temporarily stub" it.
+- **Build against `main`, never against a branch.** The frozen `contracts.py` on `main` is enough
+  for any module whose dep is a stub; you can read a branch with `git show origin/r/…` to see where
+  it is going, but you may not merge, cherry-pick or copy from it.
+- **Late landings.** `git pull --rebase`. Ladder conflicts mean two seats edited two rows' Status
+  cells at once — keep both edits; never revert another seat's tick. Then rerun `uv run pytest -q`.
+- **Gate evidence counts merged work only** — rows `[x]` on `origin/main`, not "done on my branch".
+- **There is always something to do.** If every unblocked rung is taken: review an open PR, reread
+  your `knowledge/CONCEPTS.md` rows, re-read `docs/06-DEMO-90S.md` against what exists. Report
+  `queue empty — awaiting gate` in your 5-line report and pick up again at the next slot.
+
 ## Failure modes we expect (and the antidote in this repo)
 - **Agents re-litigate the design mid-build.** → `docs/08-OPEN-QUESTIONS.md` is the only place a
   doubt goes; the direction is closed until the integrator moves it.

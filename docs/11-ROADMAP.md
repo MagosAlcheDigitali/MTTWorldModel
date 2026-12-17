@@ -17,7 +17,9 @@ stage 0 boot ──S1 gate──▶ stage 1 core loop ──S1 gate──▶ sta
 ## The self-sustaining loop (read this first)
 
 1. **Read the `STATE` line** at the top of `docs/03-LADDER.md` — it names the open stage, the gate
-   just passed and the next gate. Any seat may update it, only in the way below.
+   just passed and the next gate. Any seat may update it, only in the way below. *(Async: the three
+   seats work on different clocks — a clone can lag a claim or a merge. Fetch first, and read
+   `docs/07-WORKFLOW.md` §Asynchronous working: a claimed dep is `BLOCKED`, not yours to build.)*
 2. **Pick the next rung** = the highest row in the open stage with status `[ ]`, your owner letter,
    all deps `[x]`. Tick **your own row** to `[~]` (in the claim commit), append `CLAIM R-xx <UTC>` to
    `progress/<you>.md`. Never touch another seat's row.

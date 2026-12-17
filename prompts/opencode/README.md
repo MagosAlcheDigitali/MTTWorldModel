@@ -47,6 +47,10 @@ After p2 the O queue continues with R-16 → R-17 → R-18 (stage 3, opens after
 then the leader may reassign. The gate order and the full per-seat queue are in `docs/11-ROADMAP.md`:
 do not start a rung from a stage the leader has not opened.
 
+**Async:** before starting a prompt, `git fetch origin && git pull --rebase` and check
+`origin/main:progress/<seat>.md` for a `CLAIM` on your rung — a dep may be claimed and not yet merged;
+that is a `BLOCKED` line, not a reason to build it yourself (docs/07 §Asynchronous working).
+
 One **module prompt per run** — OpenCode re-plans on every build prompt, so do not send micro-prompts
 or a second rung in the same prompt. A status question ("what did you change?") is an information
 prompt — just ask, without a build prompt. Commit; do not push. Do not start the next rung yourself.
