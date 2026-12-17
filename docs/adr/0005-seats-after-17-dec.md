@@ -6,8 +6,7 @@
 
 ## Context
 The boot scaffold assumed three seats: DeepSeek integrator (who wrote code), codex-a inference,
-codex-b physics. The user's actual team: **the user is the ML expert** and wants **Hermes to stop
-writing code**, running **OpenCode with DeepSeek** on their machine for coding instead; the two
+codex-b physics. The user's actual team: **the user is the ML expert and the team's DeepSeek person** (the DeepSeek model runs both the Hermes seat and the OpenCode seat), and wants **Hermes to stop writing code**, running **OpenCode with DeepSeek** on their machine for coding instead; the two
 Codex teammates are **a generalist** and a **physics** person; GPUs: RTX 5070 (user), 3080, 4080.
 
 ## Decision
@@ -15,8 +14,8 @@ Four owners on the same seam (`docs/02-CONTRACTS.md`):
 
 | seat | who | owns |
 |---|---|---|
-| **I** integrator | Hermes/DeepSeek, this machine | `docs/**`, `prompts/**`, `.agents/skills/**`, `knowledge/**`, the ladder, contract changes via ADR. **No code.** |
-| **O** opencode | user (ML) driving OpenCode (`deepseek/deepseek-flash`) on this machine | `belief.py`, `selectors.py`, `identify.py`, `smc.py`, `surrogate.py`, `amortized.py` |
+| **I** integrator | Hermes (this session, DeepSeek model), this machine | `docs/**`, `prompts/**`, `.agents/skills/**`, `knowledge/**`, the ladder, contract changes via ADR. **No code.** |
+| **O** opencode | OpenCode with the DeepSeek model (`deepseek/deepseek-flash`) on the user's machine; the user (ML, the "DeepSeek person") directs it | `belief.py`, `selectors.py`, `identify.py`, `smc.py`, `surrogate.py`, `amortized.py` |
 | **G** generalist | Codex teammate 1 | `loop.py`, `metrics.py`, `evals.py`, `cli.py`, `ui/**`, fixtures |
 | **B** physics | Codex teammate 2 | `sim.py`, `family.py`, `changes.py`, `resistors.py` |
 

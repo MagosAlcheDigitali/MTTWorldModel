@@ -5,8 +5,9 @@ few active probes, keeps every world that still fits, predicts probes it has nev
 out loud when the data cannot decide.
 
 Track: World Model — neXus × Hackbridge 2027. **MVP due 28 Dec 2026**; semi-final 22–24 Jan 2027,
-Guangzhou. Seats: `I` integrator (Hermes/DeepSeek, docs only) · `O` opencode seat (the user, ML —
-DeepSeek via OpenCode) · `G` generalist (codex-a) · `B` physics (codex-b).
+Guangzhou. The DeepSeek model runs two seats: `I` integrator (Hermes, this machine — docs, ladder,
+eval, no code) and `O` opencode (OpenCode on the user's machine — inference code); the user is the
+ML person who directs both. `G` generalist (codex-a, Codex) · `B` physics (codex-b, Codex).
 
 ## The problem
 Someone hands you a system you cannot open: an opaque box with hidden internal structure. You may

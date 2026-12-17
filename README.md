@@ -14,7 +14,7 @@ the truth is put next to the inference.
 | Track | World Model |
 | **MVP due** | **Mon 28 Dec 2026** — submission-ready Sun 27 Dec, freeze after (`docs/adr/0004`) |
 | Semi-final | 22–24 Jan 2027, Xidian University Guangzhou Institute (in person, 3 days) |
-| Team seats | `I` integrator (Hermes/DeepSeek — docs, ladder, eval, no code) · `O` opencode seat (user, ML — DeepSeek via OpenCode) · `G` generalist (`codex-a`) · `B` physics (`codex-b`) |
+| Team seats | DeepSeek runs two seats: `I` integrator (Hermes, this machine — docs, ladder, eval, no code) and `O` opencode (OpenCode on the user's machine — inference code); the user, the ML person, directs both. `G` generalist (`codex-a`, Codex) · `B` physics (`codex-b`, Codex). |
 | Licence | MIT (`LICENSE`), repo public |
 
 ## Where things are

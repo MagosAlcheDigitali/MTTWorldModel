@@ -5,8 +5,8 @@ Repo: `https://github.com/RioluMeltan/MTTWorldModel` · branch `main` is always 
 ## Seats
 | seat | who | owns | the job in one line |
 |---|---|---|---|
-| **I** integrator | Hermes/DeepSeek (this machine) | `docs/**`, `prompts/**`, `.agents/skills/**`, `knowledge/**`, `docs/03-LADDER.md`, contracts via ADR | writes **no code**: keeps the seam frozen, the ladder honest, the numbers generated, the evaluation written |
-| **O** opencode | the user (ML expert) driving OpenCode + DeepSeek, this machine | `belief.py`, `selectors.py`, `identify.py`, `smc.py`, `surrogate.py`, `amortized.py` | inference: posterior, experiment choice, identifiability; the user owns the maths and the claims |
+| **I** integrator | **Hermes, this session — DeepSeek** (this machine) | `docs/**`, `prompts/**`, `.agents/skills/**`, `knowledge/**`, `docs/03-LADDER.md`, contracts via ADR | writes **no code**: keeps the seam frozen, the ladder honest, the numbers generated, the evaluation written |
+| **O** opencode | **OpenCode with the DeepSeek model** on the user's machine; the user (ML expert, the DeepSeek person) directs it | `belief.py`, `selectors.py`, `identify.py`, `smc.py`, `surrogate.py`, `amortized.py` | inference: posterior, experiment choice, identifiability; the user owns the maths and the claims |
 | **G** generalist | Codex teammate 1 (`codex-a`) | `loop.py`, `metrics.py`, `evals.py`, `cli.py`, `ui/**`, fixtures | the product surface: loop, evaluation harness, UI, demo wiring |
 | **B** physics | Codex teammate 2 (`codex-b`) | `sim.py`, `family.py`, `changes.py`, `resistors.py` | ground truth: physics, world grammar, hidden changes, second domain |
 
