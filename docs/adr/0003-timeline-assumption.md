@@ -1,6 +1,6 @@
 # 0003 · Pacing is backwards from "submission-ready 10 Jan 2027"
 
-**Status:** accepted (assumption — Q1 in docs/08-OPEN-QUESTIONS.md must confirm)
+**Status:** superseded by [0004](0004-mvp-28-dec.md) — the 28 Dec MVP date replaces the assumed 10 Jan pace; the tier order survives
 **Date:** 2026-12-17
 **Owner:** integrator
 

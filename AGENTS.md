@@ -2,7 +2,9 @@
 
 BLACK BOX: a world-model hackathon repo — a hidden-physics board, active probing, a posterior
 over candidate worlds, identifiability, change detection. Python 3.11+, numpy, uv.
-Three agents work in this one repo concurrently; you own exactly one column of the table below.
+**MVP due 28 Dec 2026.** Four seats write to this repo concurrently; you own exactly one column of
+the table below. Seat letters: `O` opencode (inference), `G` generalist, `B` physics, `I` integrator
+(docs only, no code).
 
 ## Read in this order
 1. `docs/00-BRIEF.md` — what and why.
@@ -19,10 +21,11 @@ Skills live in `.agents/skills/` and load on demand: `rung` (claim → branch �
 
 | Path | Owner |
 |---|---|
-| `bbx/contracts.py` `bbx/loop.py` `bbx/metrics.py` `bbx/evals.py` `bbx/verify.py` `bbx/cli.py` `bbx/ui/**` `tests/test_contracts.py` `tests/test_boot.py` `tests/fixtures/**` | integrator |
-| `bbx/belief.py` `bbx/selectors.py` `bbx/identify.py` `bbx/smc.py` `bbx/surrogate.py` `bbx/amortized.py` `tests/test_belief.py` `tests/test_selectors.py` `tests/test_identify.py` | codex-a |
-| `bbx/sim.py` `bbx/family.py` `bbx/changes.py` `bbx/resistors.py` `tests/test_sim.py` `tests/test_family.py` `tests/test_changes.py` | codex-b |
-| `docs/**` `prompts/**` `.agents/skills/**` `knowledge/**` `progress/<each own file>` | integrator (ladder: integrator only) |
+| `bbx/loop.py` `bbx/metrics.py` `bbx/evals.py` `bbx/cli.py` `bbx/ui/**` `tests/test_loop.py` `tests/test_metrics.py` `tests/fixtures/**` | **G** generalist (codex-a) |
+| `bbx/belief.py` `bbx/selectors.py` `bbx/identify.py` `bbx/smc.py` `bbx/surrogate.py` `bbx/amortized.py` `tests/test_belief.py` `tests/test_selectors.py` `tests/test_identify.py` | **O** opencode seat |
+| `bbx/sim.py` `bbx/family.py` `bbx/changes.py` `bbx/resistors.py` `tests/test_sim.py` `tests/test_family.py` `tests/test_changes.py` | **B** physics (codex-b) |
+| `bbx/contracts.py` `bbx/verify.py` `tests/test_contracts.py` `tests/test_boot.py` `docs/**` `prompts/**` `.agents/skills/**` `knowledge/**` | **I** integrator — changes go through an ADR; the integrator writes no code |
+| `progress/<each own file>` | each seat appends to its own |
 
 ## Hard rules
 1. Edit only files you own. A contract change starts as `docs/adr/NNNN-*.md` and the integrator lands it first.

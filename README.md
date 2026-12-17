@@ -12,9 +12,10 @@ the truth is put next to the inference.
 | | |
 |---|---|
 | Track | World Model |
+| **MVP due** | **Mon 28 Dec 2026** — submission-ready Sun 27 Dec, freeze after (`docs/adr/0004`) |
 | Semi-final | 22–24 Jan 2027, Xidian University Guangzhou Institute (in person, 3 days) |
-| Submission-ready target | Sat 10 Jan 2027 — **assumption**, confirm in `docs/08-OPEN-QUESTIONS.md` |
-| Team seats | integrator (you + DeepSeek) · `codex-a` inference · `codex-b` physics |
+| Team seats | `I` integrator (Hermes/DeepSeek — docs, ladder, eval, no code) · `O` opencode seat (user, ML — DeepSeek via OpenCode) · `G` generalist (`codex-a`) · `B` physics (`codex-b`) |
+| Licence | MIT (`LICENSE`), repo public |
 
 ## Where things are
 
@@ -30,12 +31,14 @@ the truth is put next to the inference.
 | `docs/07-WORKFLOW.md` | branches, claims, sync cadence, merge/conflict rules, why the stack is split this way |
 | `docs/08-OPEN-QUESTIONS.md` | every decision still pending, with the default we built on |
 | `docs/09-WRAP-UP.md` | the end protocol (freeze → merge → eval → tag → submission) |
+| `docs/10-DOMAIN-OPTIONS.md` | the world-domain candidates scored, for the team's decision |
 | `docs/RESULTS.md` | generated numbers — the only place a slide number may come from |
 | `docs/adr/` | decisions that changed a contract or the direction |
-| `prompts/` | what to paste to each Codex teammate: start, sync, end |
+| `prompts/` | what to paste to each seat: `01-start-codex-a.md` (generalist), `02-start-codex-b.md` (physics), `03-sync.md`, `04-end.md`, `opencode/` (the user's machine: module prompts + run guide) |
 | `.agents/skills/` | repo skills (Codex loads them automatically): rung, sync, eval-gate, domain, demo |
 | `progress/` | append-only per-agent logs — the claim ledger |
-| `knowledge/` | sources and glossary |
+| `knowledge/` | `SOURCES.md` (K1–K10), `GLOSSARY.md`, **`CONCEPTS.md`** — what each seat must be able to explain |
+| `docs/learn/` | per-seat learning PDFs, written at each WRAP so a senior high school student can follow |
 | `bbx/` | the package; `bbx/contracts.py` is the seam |
 
 ## Run it
@@ -48,5 +51,4 @@ uv run bbx demo --scenario mini --budget 6     # R-06, not yet
 uv run bbx eval --n-worlds 50 --budget 8       # R-07, not yet
 ```
 
-**Status: boot only (R-00 landed 17 Dec 2026).** Nothing past boot has been built. The next rungs
-are R-01 (codex-b) and R-03 (codex-a). See `docs/03-LADDER.md`.
+**Status: boot only (R-00 landed 17 Dec 2026).** Nothing past boot has been built. Next rungs: R-01 (physics), R-08 (generalist), R-03+R-05 (opencode seat, `prompts/opencode/p1-belief-selectors.md`). See `docs/03-LADDER.md`.

@@ -2,3 +2,7 @@
 
 2026-12-17T11:30Z SETUP R-00 boot: scaffold in RioluMeltan/MTTWorldModel — bbx/contracts.py, 9 stub modules, 19 tests, docs 00–09 + RESULTS template, 3 ADRs, prompts 01–04, 5 repo skills, knowledge/ (sources + glossary). `uv run pytest` 19 passed; `uv run bbx verify` contracts OK.
 2026-12-17T11:30Z CLAIM R-06 (blocked on R-02, R-03, R-05 — not started). While blocked: R-08 page against a fixture trace; propagate Q1–Q5 answers from docs/08-OPEN-QUESTIONS.md.
+
+2026-12-17T12:10Z ANSWERS recorded (docs/08): MVP due 28 Dec; user=ML via OpenCode seat O; generalist=codex-a (G); physics=codex-b (B); GPUs 5070/3080/4080; public repo + MIT (LICENSE added); 4th teammate possible, non-blocking; probes frozen at 27.
+2026-12-17T12:10Z DOCS: ADR-0004 (MVP 28 Dec, supersedes 0003), ADR-0005 (four seats; integrator writes no code), docs/10-DOMAIN-OPTIONS.md (7 options scored, recommendation B), seats remapped A→O / I(code)→G across LADDER + CONTRACTS + AGENTS + WORKFLOW, prompts/01 rewritten for the generalist (first rung R-08), prompts/opencode/ README + p1 (R-03+R-05) + p2 (R-11+R-12), knowledge/CONCEPTS.md, docs/learn/README.md, prompts/05-learn-packs.md, progress/opencode.md.
+2026-12-17T12:10Z NOTE: from here the integrator seat writes no code. Code goes through OpenCode (O), codex-a (G), codex-b (B).

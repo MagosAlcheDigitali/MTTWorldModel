@@ -1,13 +1,16 @@
-# 07 · Workflow — three agents, one repo, one clock
+# 07 · Workflow — four seats, one repo, one clock (MVP due 28 Dec)
 
 Repo: `https://github.com/RioluMeltan/MTTWorldModel` · branch `main` is always green.
 
 ## Seats
 | seat | who | owns | the job in one line |
 |---|---|---|---|
-| integrator | you + DeepSeek | contracts, loop, metrics, eval harness, UI, docs, ladder, prompts, skills | keeps the seam frozen, the numbers generated, the ladder honest |
-| codex-a | Codex teammate 1 | `belief.py`, `selectors.py`, `identify.py`, `smc.py`, `surrogate.py` | inference: posterior, experiment choice, identifiability, adaptation |
-| codex-b | Codex teammate 2 | `sim.py`, `family.py`, `changes.py`, `resistors.py` | ground truth: physics, world grammar, hidden changes, second domain |
+| **I** integrator | Hermes/DeepSeek (this machine) | `docs/**`, `prompts/**`, `.agents/skills/**`, `knowledge/**`, `docs/03-LADDER.md`, contracts via ADR | writes **no code**: keeps the seam frozen, the ladder honest, the numbers generated, the evaluation written |
+| **O** opencode | the user (ML expert) driving OpenCode + DeepSeek, this machine | `belief.py`, `selectors.py`, `identify.py`, `smc.py`, `surrogate.py`, `amortized.py` | inference: posterior, experiment choice, identifiability; the user owns the maths and the claims |
+| **G** generalist | Codex teammate 1 (`codex-a`) | `loop.py`, `metrics.py`, `evals.py`, `cli.py`, `ui/**`, fixtures | the product surface: loop, evaluation harness, UI, demo wiring |
+| **B** physics | Codex teammate 2 (`codex-b`) | `sim.py`, `family.py`, `changes.py`, `resistors.py` | ground truth: physics, world grammar, hidden changes, second domain |
+
+Seat letters `O`/`G`/`B`/`I` are the Owner column of `docs/03-LADDER.md`.
 
 Ownership is a column in `docs/02-CONTRACTS.md`; edits outside it fail review.
 
@@ -29,17 +32,16 @@ harness × model field guide (`blog.niradler.com/harness-x-model-field-guide-cod
 The same field guide's harness table says DeepSeek V4.1 Flash shows best in its own CLI (DSH) or Pi
 and is an "edge" case inside Codex CLI, while GPT-6.x shows best in Codex. Practical reading:
 
-1. **Codex is the scarce, correct-most-often seat.** Give it the rungs where being right has
-   leverage: simulator edge cases (tunnelling, grazing bounces, friction degeneracy), the EIG
-   integral and its numerics, calibration, debugging a failing test. One rung per prompt. Do not
-   spend Codex on docs or boilerplate.
-2. **DeepSeek is the bulk seat.** Docs, ladder, contracts, metrics, eval harness, fixtures, UI
-   wiring, reading and triaging, the write-up. At 1/14 the cost it can afford many short,
-   reversible iterations — and its Q&A score is the one place it *beats* Codex, which is why the
-   integrator seat also chases the cross-module "how does X actually work" questions.
-3. **Escalate by task shape, not by preference.** A task that turns out to be five small files
-   stays on DeepSeek; the moment it is *one hard, load-bearing bug* it moves to a Codex seat and
-   the integrator takes the next rung.
+1. **The two Codex seats (G, B) are the scarce, correct-most-often ones.** Give them rungs where
+   being right has leverage: simulator edge cases (tunnelling, grazing bounces, friction
+   degeneracy), the UI/loop wiring, a failing test. One rung per prompt; a prompt names one rung.
+2. **The DeepSeek seats are I (docs/PM, no code) and O (coding via OpenCode, driven by the user).**
+   At 1/14 the cost it can afford many short reversible iterations, and its Q&A score is the one
+   place it *beats* Codex (63 vs 55) — which is why the O seat reads the contracts before writing
+   a line, and the I seat chases the cross-module "how does X actually work" questions. Keep
+   DeepSeek out of Codex CLI (field guide: slow/edge there); use its own harness (OpenCode here).
+3. **Escalate by task shape, not by preference.** Five small files stay on O; the moment a task is
+   *one hard, load-bearing bug* it moves to a Codex seat and the next rung moves to whoever is free.
 
 ## Mechanics
 **Branch** — `r/<RUNG>-<slug>`, e.g. `r/R-05-selectors`. Created from an up-to-date `main`.
@@ -48,7 +50,8 @@ and is an "edge" case inside Codex CLI, while GPT-6.x shows best in Codex. Pract
 `docs/03-LADDER.md` — the integrator ticks `[~]` / `[x]` from those lines.
 **PR** — title `[R-05] selectors`; body = *what changed / acceptance output / known gaps*. If the
 acceptance command did not run, the PR is a draft and says so.
-**Merge** — the integrator merges (squash) in dependency order; the owner resolves conflicts in
+**Merge** — squash-merge in dependency order by the integrator when the PR is green; on GitHub the
+user (who holds the account) clicks, or pushes from this machine. The owner resolves conflicts in
 their own files. A branch older than 24 h without a PR is rebased or dropped.
 **Blocked** — append `BLOCKED R-11 waiting on R-04 (<codex-b>)` and take the next unblocked rung.
 Do not start a rung whose deps are `[ ]`; do not "temporarily stub" another owner's module.
@@ -56,8 +59,17 @@ Do not start a rung whose deps are `[ ]`; do not "temporarily stub" another owne
 `bbx/contracts.py` + `tests/test_contracts.py`, integrator lands it, everyone rebases.
 **Tests** — nobody edits another owner's test file; nobody deletes or loosens a test.
 
+## The opencode seat (this machine, `O`)
+OpenCode v2.5.1, model `deepseek/deepseek-flash`, session `bbx-inference`, working dir this repo.
+Run it from PowerShell (see `prompts/opencode/README.md` for the exact command). Rules:
+one **module prompt** per run (R-03 + R-05 together = one module; OpenCode re-plans per prompt, so
+micro-prompts waste tokens); prompt files in `prompts/opencode/`; **commit, do not push** — the user
+reviews `git diff`, runs `uv run pytest -q && uv run bbx verify`, then pushes. The user is the ML
+expert: they read and own the posterior/selector maths, not just the diff.
+
 ## Sync cadence (three machines, no shared filesystem)
-Two sync points a day, 12:00 and 20:00 HKT. At each one, every seat does exactly this
+**MVP sprint (17–28 Dec): three points a day, 09:30, 14:00, 21:00 HKT. After the MVP: 12:00 and
+20:00.** At each one, every seat does exactly this
 (`prompts/03-sync.md`, also as the `sync` skill):
 1. `git fetch origin && git checkout main && git pull --rebase && git checkout -`
 2. `uv sync && uv run pytest -q` — must be green; if not, stop and report, do not "fix" it.
@@ -75,7 +87,7 @@ Two sync points a day, 12:00 and 20:00 HKT. At each one, every seat does exactly
 | "end is not stringent" | a written freeze protocol (`docs/09-WRAP-UP.md`) and a fixed submission-ready date | "we'll wrap up when it feels done" is how hackathons submit at 04:00 with a broken demo |
 | prompt installs and starts | start prompt ends with ONE named rung and its acceptance test | a prompt that says "start developing" produces a plan document; a prompt that names R-03 produces a belief module |
 | docs "detailing everything" | one doc per question, the seam in one file, the numbers in one generated file | the more prose, the less of it anyone reads; a doc set that does not fit in a context window is an archive |
-| DeepSeek = cheap seat | cheap **and** integrated: owns contracts, loop, eval, UI, docs, ladder | the integrator is the only seat that sees all three surfaces; making it the optimizer of the seam is what keeps the cost advantage |
+| DeepSeek = cheap seat | two DeepSeek seats: **I** = docs, ladder, eval design, no code; **O** = code via OpenCode (user drives) | the user asked that Hermes stop coding; splitting review/PM from coding keeps one writer per file and puts the ML expert on the inference diff |
 
 ## Failure modes we expect (and the antidote in this repo)
 - **Agents re-litigate the design mid-build.** → `docs/08-OPEN-QUESTIONS.md` is the only place a

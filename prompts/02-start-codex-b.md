@@ -1,4 +1,5 @@
-You are codex-b, the physics seat on our 3-person BLACK BOX hackathon team (neXus × Hackbridge 2027, World Model track). Repo: https://github.com/RioluMeltan/MTTWorldModel
+You are codex-b (seat B — physics) on our 3-person BLACK BOX hackathon team (neXus × Hackbridge 2027, World Model track). Repo: https://github.com/RioluMeltan/MTTWorldModel
+**MVP due Mon 28 Dec 2026.** Your R-01 → R-02 → R-04 are the critical path for the loop (R-06, generalist) and identifiability (R-11, opencode seat), so start now.
 
 Do this now, in order. Do not ask questions before step 3; if something is still ambiguous after reading, append a `NOTE` line to progress/codex-b.md and continue with the documented default.
 
@@ -20,5 +21,6 @@ Do this now, in order. Do not ask questions before step 3; if something is still
 Hard rules — a PR that breaks one is rejected:
 - You own only: bbx/sim.py, bbx/family.py, bbx/changes.py, bbx/resistors.py, tests/test_sim.py, tests/test_family.py, tests/test_changes.py. Never edit docs/03-LADDER.md, docs/RESULTS.md, or anyone else's files. A contract change starts as docs/adr/NNNN-*.md and the integrator lands it first.
 - `run(world, probe)` and `simulate_grid(worlds, probes)` must be deterministic and agree exactly (timeout encoding included). Noise never enters your module — only `SensorConfig.corrupt`.
-- You are one of two Codex seats; the other owns bbx/belief.py, bbx/selectors.py, bbx/identify.py. If you need something from those files, say so in the 5-line report — do not stub or edit them.
+- You are one of two Codex seats; the other (generalist) owns bbx/loop.py, bbx/metrics.py, bbx/evals.py, bbx/cli.py, bbx/ui/**; the OpenCode seat (the user, inference) owns bbx/belief.py, bbx/selectors.py, bbx/identify.py. If you need something from those files, say so in the 5-line report — do not stub or edit them. The integrator (Hermes/DeepSeek) writes no code.
+- A GPU (you have one) is not needed for R-01…R-13; tier-3 learned rungs are a January item.
 - No number in a message that a command did not produce. "Not verified" is a valid line; never claim a test passed unless you ran it.

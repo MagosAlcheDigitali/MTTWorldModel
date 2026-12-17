@@ -4,8 +4,9 @@
 few active probes, keeps every world that still fits, predicts probes it has never run, and says
 out loud when the data cannot decide.
 
-Track: World Model — neXus × Hackbridge 2027. Semi-final 22–24 Jan 2027, Guangzhou.
-Seats: integrator (you, DeepSeek) · `codex-a` (inference) · `codex-b` (physics).
+Track: World Model — neXus × Hackbridge 2027. **MVP due 28 Dec 2026**; semi-final 22–24 Jan 2027,
+Guangzhou. Seats: `I` integrator (Hermes/DeepSeek, docs only) · `O` opencode seat (the user, ML —
+DeepSeek via OpenCode) · `G` generalist (codex-a) · `B` physics (codex-b).
 
 ## The problem
 Someone hands you a system you cannot open: an opaque box with hidden internal structure. You may
@@ -93,6 +94,11 @@ Blank is the correct state until `uv run bbx eval` has run. `uv run bbx eval` ou
 thing allowed into this table (docs/01-PRINCIPLES.md rule 3).
 
 ## Constraints and assumptions
-- 3 people; laptops, CPU only (assumed — see `docs/08-OPEN-QUESTIONS.md` Q4).
-- ~3.5 weeks to submission-ready (assumed 10 Jan — Q1) plus the three days in Guangzhou.
+- 3 people: the user (ML expert) driving OpenCode (DeepSeek); a generalist (Codex); a physics
+  person (Codex). GPUs: RTX 5070, 3080, 4080 — one each (`docs/08` Q4). CPU-only until tier 3;
+  the learned-surrogate rungs (R-17/R-18) are realistic in **January**, not before the MVP.
+- **MVP due Mon 28 Dec 2026** → submission-ready Sun 27 Dec, freeze after (`docs/adr/0004`).
+  That gives ~10 working days: tier 1 by 20 Dec, tier 2 (S2 = the demo) by 26 Dec.
+- Domain is the team's open decision: options scored in `docs/10-DOMAIN-OPTIONS.md`. The contract
+  is domain-agnostic, so a domain change touches the simulator + family, not the inference rungs.
 - The research phase is over. New doubts go to `docs/08-OPEN-QUESTIONS.md`, not into a redesign.

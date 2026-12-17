@@ -9,7 +9,7 @@ deps are `[x]`, its status is `[ ]`, and its owner is you.
 `[~]`/`[x]` when it reads `CLAIM`/`DONE` lines there (see `docs/07-WORKFLOW.md`).
 
 **Estimate:** S ≤ 1 h · M 2–4 h · L half a day to a day · XL multi-day.
-**Owner:** `I` integrator (you + DeepSeek) · `A` codex-a (inference) · `B` codex-b (physics).
+**Owner:** `O` opencode seat (inference — the user's machine, DeepSeek via OpenCode; `prompts/opencode/`) · `G` generalist (`codex-a`, Codex — product surface) · `B` physics (`codex-b`, Codex) · `I` integrator (`deepseek`, docs only, no code).
 
 **Ship lines.** A ship line is a state of the *product*, not of the code.
 - **S1** (after R-08) — one command runs the loop; `docs/RESULTS.md` shows the four baselines side by
@@ -21,69 +21,74 @@ deps are `[x]`, its status is `[ ]`, and its owner is you.
 **Discipline:** nothing from tier 3 opens before S2; nothing from tier 4 before S3. If the schedule
 slips, cut from the bottom of the tier being worked on, never from tier 2's C3 beat (R-11/R-12).
 
+**MVP clock (ADR-0004):** MVP due **Mon 28 Dec 2026** → S1 by 20 Dec, S2 by 26 Dec, freeze 27 Dec.
+**Domain is open (docs/10-DOMAIN-OPTIONS.md):** a domain change touches only the `B` rows — R-01 sim,
+R-02 family, R-04 grid, R-21 second domain. The `O` inference rungs are domain-agnostic (they take a
+`Predictor`), so nobody waits on the team's choice to start R-03 and R-05.
+
 ---
 
 ## Tier 0 — Boot (done)
 
 | ID | Rung | Owner | Deps | Acceptance (falsifiable) | Est | Status |
 |---|---|---|---|---|---|---|
-| R-00 | **boot** — pyproject, `uv sync`, `bbx/contracts.py`, stubs naming their rung, 19 tests, docs, prompts, 5 repo skills, 3 ADRs | I | — | `uv run pytest` → 19 passed; `uv run bbx verify` → contracts OK, 9 modules listed as stub | S | [x] |
+| R-00 | **boot** — pyproject, `uv sync`, `bbx/contracts.py`, stubs naming their rung, 19 tests, docs, prompts, 5 repo skills, 5 ADRs, MIT licence | I | — | `uv run pytest` → 19 passed; `uv run bbx verify` → contracts OK, 9 modules listed as stub | S | [x] |
 
-## Tier 1 — The core loop → **S1**
+## Tier 1 — The core loop → **S1** · target **by Sun 20 Dec**
 
 | ID | Rung | Owner | Deps | Acceptance (falsifiable) | Est | Status |
 |---|---|---|---|---|---|---|
 | R-01 | **sim-core** — `BoardSimulator.run`: walls, peg circle bounce, wall block, friction decay, exit line, `T_MAX` timeout | B | R-00 | `tests/test_sim.py` green on all seven: (1) empty board, angle 0, entry 1 → `exit_x == entry_x`, `exit_speed == launch speed` (1e-6); (2) a world mirrored left-right mirrors `exit_x`; (3) `exit_speed ≤ launch speed` always; (4) same input → same output; (5) a peg on the straight path moves `exit_x` by > 0.2 vs the empty board; (6) the same world with a friction cell on the path has lower `exit_speed`; (7) a ball trapped between walls returns `timeout=True` with `flight_time ≤ T_MAX` | M | [ ] |
 | R-02 | **family** — the grammar: `enumerate_family`, `sample_family`, `log_prior` | B | R-00 | `tests/test_family.py`: `len(enumerate_family(default)) == 1320` and equals `C(12,1)·C(11,1)·C(10,1)`; every world canonical with exactly 1 peg + 1 wall + 1 friction on distinct slots; all distinct; `sample_family(50)` ⊂ family and distinct; `exp(log_prior).sum() == 1` | S | [ ] |
-| R-03 | **belief** — `ExactBelief(worlds, predictor, log_prior=None)`: Gaussian likelihood on masked channels; `posterior`, `entropy`, `update`, `map_index` | A | R-00 | `tests/test_belief.py` with a **stub predictor** (a dict of vectors, no simulator needed): 2-world hand-computed Bayes matches to 1e-12; an observation that differs only in an unobserved channel leaves the posterior unchanged; posterior sums to 1; entropy falls after an informative observation; `update` returns a new object and leaves the old one intact | S | [ ] |
+| R-03 | **belief** — `ExactBelief(worlds, predictor, log_prior=None)`: Gaussian likelihood on masked channels; `posterior`, `entropy`, `update`, `map_index` | O | R-00 | `tests/test_belief.py` with a **stub predictor** (a dict of vectors, no simulator needed): 2-world hand-computed Bayes matches to 1e-12; an observation that differs only in an unobserved channel leaves the posterior unchanged; posterior sums to 1; entropy falls after an informative observation; `update` returns a new object and leaves the old one intact | S | [ ] |
 | R-04 | **predict-grid** — `simulate_grid(worlds, probes) → float64 (W, P, 3)` + a timing check | B | R-01 | `tests/test_sim.py -k grid`: shape `(100, 27, 3)`; each entry equals `run(...).vector()` within 1e-9; the default family × 27 probes completes in **< 5 s** on a laptop CPU (print the time) | M | [ ] |
-| R-05 | **selectors** — `RandomSelector(seed)`, `MaxDisagreementSelector`, `ExpectedInfoGainSelector`; `Selection.rationale` carries the number that drove the choice | A | R-03 | `tests/test_selectors.py` with a stub predictor: a 2-world × 2-probe toy where only probe B separates the worlds → `eig` and `disagreement` pick B, `random(seed=0)` is reproducible; `rationale["expected_info_bits"]` equals the recomputed entropy drop to 1e-9; a probe where both worlds agree scores ≈ 0 bits; EIG never exceeds `log2(n_worlds)` | M | [ ] |
-| R-06 | **loop** — `run_episode(hidden, simulator, selector, family=…, budget=…) → EpisodeTrace` | I | R-02, R-03, R-05 | `uv run bbx demo --scenario mini --budget 6` prints the trace; at seed 0, MAP ∈ true equivalence class in ≤ 6 probes; `tests/test_loop.py`: a spy selector asserts it never receives a `WorldSpec` equal to the hidden world (no-leak rule 2); trace JSON round-trips; `demo` exits 0 | M | [ ] |
-| R-07 | **eval v1** — `run_eval` + `bbx/metrics.py`: the four baselines × metrics table into `docs/RESULTS.md` | I | R-06 | `uv run bbx eval --n-worlds 50 --budget 8 --seed 0` writes a RESULTS.md table with rows random / fixed / map_only / eig and columns probes_to_identify, solved@B, top1_acc, cf_rmse_x, cf_rmse_speed, ece; completes < 5 min; a second run reproduces the same numbers | M | [ ] |
-| R-08 | **ui v1** — FastAPI + one static page with a canvas: candidate worlds, posterior bars, the last rationale, the entropy history | I | R-06 | `uv run bbx demo --serve` → 127.0.0.1:8000 shows the `mini` episode from candidate set (1 320 worlds) to a posterior; browser console has no errors; page reads only `EpisodeTrace` JSON (`docs/04` rule I3). *Build it against a fixture trace while R-06 is blocked* | M | [ ] |
+| R-05 | **selectors** — `RandomSelector(seed)`, `MaxDisagreementSelector`, `ExpectedInfoGainSelector`; `Selection.rationale` carries the number that drove the choice | O | R-03 | `tests/test_selectors.py` with a stub predictor: a 2-world × 2-probe toy where only probe B separates the worlds → `eig` and `disagreement` pick B, `random(seed=0)` is reproducible; `rationale["expected_info_bits"]` equals the recomputed entropy drop to 1e-9; a probe where both worlds agree scores ≈ 0 bits; EIG never exceeds `log2(n_worlds)`. **EIG definition:** `H(p) − Σ_i p_i·H(p(·|y_i))`, `y_i` = world i's noiseless prediction on the masked channels (exact without noise, stated approximation with it; in the docstring) | M | [ ] |
+| R-06 | **loop** — `run_episode(hidden, simulator, selector, family=…, budget=…) → EpisodeTrace` | G | R-02, R-03, R-05 | `uv run bbx demo --scenario mini --budget 6` prints the trace; at seed 0, MAP ∈ true equivalence class in ≤ 6 probes; `tests/test_loop.py`: a spy selector asserts it never receives a `WorldSpec` equal to the hidden world (no-leak rule 2); trace JSON round-trips; `demo` exits 0 | M | [ ] |
+| R-07 | **eval v1** — `run_eval` + `bbx/metrics.py`: the four baselines × metrics table into `docs/RESULTS.md` | G | R-06 | `uv run bbx eval --n-worlds 50 --budget 8 --seed 0` writes a RESULTS.md table with rows random / fixed / map_only / eig and columns probes_to_identify, solved@B, top1_acc, cf_rmse_x, cf_rmse_speed, ece; completes < 5 min; a second run reproduces the same numbers | M | [ ] |
+| R-08 | **ui v1** — FastAPI + one static page with a canvas: candidate worlds, posterior bars, the last rationale, the entropy history | G | R-06 | `uv run bbx demo --serve --trace tests/fixtures/trace_mini.json` → 127.0.0.1:8000 shows a trace from candidate set (1 320 worlds) to a posterior; browser console has no errors; page reads only `EpisodeTrace` JSON (`docs/04` rule I3). **Unblocked at boot:** build against your own fixture trace (`tests/fixtures/trace_mini.json`), then swap to the live `mini` episode when R-06 lands | M | [ ] |
 
 **S1 gate:** the numbers above exist in `docs/RESULTS.md` and one person who did not write the code
 can run the demo from the README in under 2 minutes.
 
-## Tier 2 — The five hero beats → **S2**
+## Tier 2 — The five hero beats → **S2 = the MVP** · target **by Fri 26 Dec** (freeze 27, submit 28)
 
 | ID | Rung | Owner | Deps | Acceptance (falsifiable) | Est | Status |
 |---|---|---|---|---|---|---|
-| R-09 | **judge-builder** — UI panel to fill slots from the grammar and `SEAL`; `POST /world`, `GET /reveal` | I | R-08 | Build a world in the panel → episode runs on it; a test asserts the `GET /world` response body contains no feature kind (`"peg"`, `"wall"`, `"friction"`) and no slot; `GET /reveal` returns the `WorldSpec` and the UI shows it only after the reveal step | M | [ ] |
-| R-10 | **counterfactual** — judge picks an unexecuted probe → posterior-predictive mean + 90 % interval committed *before* the simulator runs → predicted vs actual, error logged | A (+I UI) | R-06 | `tests/test_counterfactual.py`: on a belief concentrated on the true world, the predicted mean is within 3σ of the simulator outcome on every observed channel; `.meta["counterfactuals"]` holds ≥ 3 entries (probe, predicted mean, interval, actual); `counterfactual_rmse` appears in RESULTS.md | M | [ ] |
-| R-11 | **identifiability** — `equivalence_classes(worlds, probes, predictor, atol=1e-6)`; the belief reports its class; UI badge | A | R-04, R-05 | `tests/test_identify.py`: identical worlds → one class; a constructed pair that gives the same vector on all 27 probes → one class of size ≥ 2 (scenario `ambig`); a pair separated by some probe → two classes; `uv run bbx demo --scenario ambig` prints `NO PROBE IN PROBE SPACE SEPARATES 2 WORLDS` and the agent **stops** rather than guessing | M | [ ] |
-| R-12 | **one-more-sensor** — `sensor_advisor`: rank added observations (a sensor at a spot, a new probe type) that split an unresolved class | A | R-11 | `uv run bbx advise --scenario ambig` prints a ranked list; the top item, simulated, splits the class into singletons (a test asserts it); each entry carries `info_bits` and `cost`; the demo line reads "give me one sensor at (x, y) and I can tell you" | M | [ ] |
-| R-13 | **change-beat** — `make_change` (B) + mismatch detection (A) + loop/UI wiring (I) | B + A + I | R-06 | `uv run bbx demo --scenario change`: change applied at step 4; the agent flags the model invalid within **≤ 2 probes** of it; MAP returns to the new world's class within the budget; a control episode with no change produces **zero** invalid flags; `change_latency` reported in RESULTS.md | M | [ ] |
-| R-14 | **open-the-box** — reveal view: truth ‖ inferred, structural accuracy, probes used, cf error, unresolved slots shaded | I | R-09, R-13 | `uv run bbx demo --scenario all` → reveal page shows both boards; every number on it is read from the trace/meta (no constants in the page); truth features appear only after `/reveal` | M | [ ] |
-| R-15 | **spectacle** — translucent overlay of the top-3 candidate worlds, animated trajectory, camera, reduce-motion fallback | I | R-14 | 60 fps on the demo laptop; `docs/06-DEMO-90S.md` rehearsed 3× back to back, each under 90 s, with no manual fixups. *If S2 lands early, R-26 (three.js box with a lid) is the same rung in the track page's own vocabulary — pull it forward before tier 3* | L | [ ] |
+| R-09 | **judge-builder** — UI panel to fill slots from the grammar and `SEAL`; `POST /world`, `GET /reveal` | G | R-08 | Build a world in the panel → episode runs on it; a test asserts the `GET /world` response body contains no feature kind (`"peg"`, `"wall"`, `"friction"`) and no slot; `GET /reveal` returns the `WorldSpec` and the UI shows it only after the reveal step | M | [ ] |
+| R-10 | **counterfactual** — judge picks an unexecuted probe → posterior-predictive mean + 90 % interval committed *before* the simulator runs → predicted vs actual, error logged | O (+G UG) | R-06 | `tests/test_counterfactual.py`: on a belief concentrated on the true world, the predicted mean is within 3σ of the simulator outcome on every observed channel; `.meta["counterfactuals"]` holds ≥ 3 entries (probe, predicted mean, interval, actual); `counterfactual_rmse` appears in RESULTS.md | M | [ ] |
+| R-11 | **identifiability** — `equivalence_classes(worlds, probes, predictor, atol=1e-6)`; the belief reports its class; UI badge | O | R-04, R-05 | `tests/test_identify.py`: identical worlds → one class; a constructed pair that gives the same vector on all 27 probes → one class of size ≥ 2 (scenario `ambig`); a pair separated by some probe → two classes; `uv run bbx demo --scenario ambig` prints `NO PROBE IN PROBE SPACE SEPARATES 2 WORLDS` and the agent **stops** rather than guessing | M | [ ] |
+| R-12 | **one-more-sensor** — `sensor_advisor`: rank added observations (a sensor at a spot, a new probe type) that split an unresolved class | O | R-11 | `uv run bbx advise --scenario ambig` prints a ranked list; the top item, simulated, splits the class into singletons (a test asserts it); each entry carries `info_bits` and `cost`; the demo line reads "give me one sensor at (x, y) and I can tell you" | M | [ ] |
+| R-13 | **change-beat** — `make_change` (B) + mismatch detection (A) + loop/UI wiring (I) | B + O + G | R-06 | `uv run bbx demo --scenario change`: change applied at step 4; the agent flags the model invalid within **≤ 2 probes** of it; MAP returns to the new world's class within the budget; a control episode with no change produces **zero** invalid flags; `change_latency` reported in RESULTS.md | M | [ ] |
+| R-14 | **open-the-box** — reveal view: truth ‖ inferred, structural accuracy, probes used, cf error, unresolved slots shaded | G | R-09, R-13 | `uv run bbx demo --scenario all` → reveal page shows both boards; every number on it is read from the trace/meta (no constants in the page); truth features appear only after `/reveal` | M | [ ] |
+| R-15 | **spectacle** — translucent overlay of the top-3 candidate worlds, animated trajectory, camera, reduce-motion fallback | G | R-14 | 60 fps on the demo laptop; `docs/06-DEMO-90S.md` rehearsed 3× back to back, each under 90 s, with no manual fixups. *If S2 lands early, R-26 (three.js box with a lid) is the same rung in the track page's own vocabulary — pull it forward before tier 3* | L | [ ] |
 
 **S2 gate:** record one uninterrupted 90-second run(screen capture) and watch it with the script in
 `docs/06-DEMO-90S.md` open. If a beat is unclear to someone who has not read the docs, it is not done.
 
-## Tier 3 — Depth a technical judge can pull on → **S3**
+## Tier 3 — Depth a technical judge can pull on → **S3** · **January only** (after the MVP is submitted)
 
 | ID | Rung | Owner | Deps | Acceptance (falsifiable) | Est | Status |
 |---|---|---|---|---|---|---|
-| R-16 | **smc** — particle belief for large / uncountable families (jitter + ESS resampling) | A | R-05 | works with `|family| > 20 000`; on a 2 000-world subset the particle posterior's total-variation distance from exact is < 0.1; eval row `smc` | L | [ ] |
-| R-17 | **surrogate** — learned forward model (MLP over (world, probe) features) trained on ≥ 50 k simulator samples | A | R-04 | eval row `surrogate`: speedup vs analytic `simulate_grid` at the same accuracy (≤ 2× sensor σ). **Report the verdict either way** — losing is a result | L | [ ] |
+| R-16 | **smc** — particle belief for large / uncountable families (jitter + ESS resampling) | O | R-05 | works with `|family| > 20 000`; on a 2 000-world subset the particle posterior's total-variation distance from exact is < 0.1; eval row `smc` | L | [ ] |
+| R-17 | **surrogate** — learned forward model (MLP over (world, probe) features) trained on ≥ 50 k simulator samples | O | R-04 | eval row `surrogate`: speedup vs analytic `simulate_grid` at the same accuracy (≤ 2× sensor σ). **Report the verdict either way** — losing is a result | L | [ ] |
 | R-18 | **amortised posterior** — `q(world | observation history)` trained on episodes | A | R-17 | ECE and top-1 accuracy vs `ExactBelief` on 100 worlds, both columns in RESULTS.md; verdict recorded either way | L | [ ] |
-| R-19 | **cost / value of information** — EIG per probe cost + stop rule "remaining uncertainty cannot change the recommended action" | I | R-05 | selector `eig_per_cost` in RESULTS.md; new metric `probes_to_decision`; the write-up's economics paragraph quotes only those rows | M | [ ] |
-| R-20 | **ablations + report check** — every baseline/ablation in one generated table | I | R-07 | `uv run bbx eval --all --out docs/RESULTS.md` regenerates every number quoted in `docs/00-BRIEF.md` §Evidence; `uv run bbx report-check` exits 0 when they all match and non-zero when one is edited by hand | S | [ ] |
+| R-19 | **cost / value of information** — EIG per probe cost + stop rule "remaining uncertainty cannot change the recommended action" | G | R-05 | selector `eig_per_cost` in RESULTS.md; new metric `probes_to_decision`; the write-up's economics paragraph quotes only those rows | M | [ ] |
+| R-20 | **ablations + report check** — every baseline/ablation in one generated table | G | R-07 | `uv run bbx eval --all --out docs/RESULTS.md` regenerates every number quoted in `docs/00-BRIEF.md` §Evidence; `uv run bbx report-check` exits 0 when they all match and non-zero when one is edited by hand | S | [ ] |
 | R-21 | **second domain** — 6-terminal linear resistor network (≤ 12 candidate topologies × resistances), same `Belief`/`Selector`/`run_episode` | B | R-04 | `uv run bbx eval --domain resistors` writes a RESULTS row set; nothing in `belief.py`/`selectors.py` imports `sim.py` (generality is real, not a fork) | L | [ ] |
 
 **S3 gate:** `uv run bbx report-check` → 0, and someone who is not the author reads the write-up's
 result table and can say what each row compares against.
 
-## Tier 4 — Stretch / awe (only after S3)
+## Tier 4 — Stretch / awe (only after S3 — Jan)
 
 | ID | Rung | Owner | Deps | Acceptance | Est | Status |
 |---|---|---|---|---|---|---|
 | R-22 | **live hardware** — ESP32 + resistor board as a `Simulator` (PDF "Option B", budget HKD 260–710) | B | R-21 | `HardwareSimulator` satisfies `Simulator`; a live probe over USB returns an `Observation`; the bench demo identifies a physical board to class size 1 | XL | [ ] |
-| R-23 | **beat-the-AI** — judge picks the world they think will fool the agent; confidence vs truth shown | I | R-14 | the mode runs; the result is stored in the trace and shown on reveal | M | [ ] |
-| R-24 | **plain-language "why this probe"** — a sentence built only from `Selection.rationale` numbers (no invented numbers) | I | R-08 | the sentence changes when the rationale changes; a test asserts every numeral in it appears in the rationale | M | [ ] |
+| R-23 | **beat-the-AI** — judge picks the world they think will fool the agent; confidence vs truth shown | G | R-14 | the mode runs; the result is stored in the trace and shown on reveal | M | [ ] |
+| R-24 | **plain-language "why this probe"** — a sentence built only from `Selection.rationale` numbers (no invented numbers) | G | R-08 | the sentence changes when the rationale changes; a test asserts every numeral in it appears in the rationale | M | [ ] |
 | R-25 | **parallel probes** — two simultaneous launches | B | R-04 | contract change first (ADR); the episode still fits the same trace | L | [ ] |
-| R-26 | **3D render** — the box in three.js, lid opens at reveal | I | R-15 | 30 fps; no regression in the 90-second run | L | [ ] |
-| R-27 | **real-anchor slide** — synthetic building-thermal / robot-terrain reskin, labelled synthetic | I | R-19 | one slide, one number from RESULTS.md, the word "synthetic" on it | M | [ ] |
+| R-26 | **3D render** — the box in three.js, lid opens at reveal | G | R-15 | 30 fps; no regression in the 90-second run | L | [ ] |
+| R-27 | **real-anchor slide** — synthetic building-thermal / robot-terrain reskin, labelled synthetic | G | R-19 | one slide, one number from RESULTS.md, the word "synthetic" on it | M | [ ] |
 
 ## Tier 5 — Quality of life (only when ahead of a ship line, never mid-tier)
 
@@ -91,7 +96,7 @@ R-28 replay scrubber · R-29 export trace JSON/CSV · R-30 seed box + "random wo
 R-31 speed 0.5–4× · R-32 keyboard shortcuts · R-33 glossary overlay · R-34 projector/offline mode ·
 R-35 one-page PDF report · R-36 `--profile` timing pane · R-37 multi-world gallery.
 Acceptance for every QoL rung: *a judge uses it in the demo without being told it exists, and the
-90-second run does not get slower.* Owner I. All `[ ]`, none ranked above tier 2.
+90-second run does not get slower.* Owner G. All `[ ]`, none ranked above tier 2.
 
 ## Parking (unplaced ideas)
 **Rule:** a new idea never edits an existing rung. Append it here with the next free ID (R-40+), one

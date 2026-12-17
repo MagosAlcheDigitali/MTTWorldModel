@@ -1,6 +1,6 @@
 # 0002 · One repo, path ownership, a single-writer ladder
 
-**Status:** accepted
+**Status:** accepted · seat list amended by 0005 (four owners; integrator writes no code)
 **Date:** 2026-12-17
 **Owner:** integrator
 

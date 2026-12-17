@@ -1,22 +1,23 @@
-# 08 · Open questions (defaults we built on)
+# 08 · Open questions (answers in; defaults where still open)
 
-A doubt goes here, not into a redesign. Status: **assumed** = the repo is built on the default in
-column 2; change the answer and the integrator propagates it before anyone builds on it.
+A doubt goes here, not into a redesign. **Answered 17 Dec** by the user unless marked open.
+"The repo is built on" = the default the docs/code currently assume.
 
-| # | Question | Default assumed | Owner | By when | Status |
-|---|---|---|---|---|---|
-| Q1 | When is the **online qualifier** submission due (code + write-up/video before the 22–24 Jan semi-final)? The site publishes only the semi-final date. | submission-ready **Sat 10 Jan 2027**, then freeze; semi-final 22–24 Jan | you | this week — check the organiser portal/WeChat group | assumed |
-| Q2 | Hidden-world domain: 2D hidden-physics board vs water network (WNTR) vs resistor network | **2D hidden-physics board** (`Board` 12×8, 4×3 slots, peg/wall/friction, 27 probes) — ADR-0001 | you | before the start prompts go out | assumed |
-| Q3 | GitHub repo | `https://github.com/RioluMeltan/MTTWorldModel` (exists, `main` empty apart from README) | — | done | settled |
-| Q4 | The two Codex teammates: domains + hardware | **codex-a = inference/ML, codex-b = physics/simulation**; laptops, CPU only | you | before the start prompts go out | assumed |
-| Q5 | Track registration | **World Model** | you | confirm you registered under that track | assumed |
-| Q6 | Team size: add a 4th teammate (3–5 allowed)? | **no** — 3 seats are fully allocated; a 4th needs a new ownership column first | you | 5 Jan | assumed |
-| Q7 | Product name in the write-up / UI | **BLACK BOX** (working title; repo is MTTWorldModel) | you | 10 Jan | open |
-| Q8 | Repo visibility + licence | **private** until submission, MIT added at wrap-up | you | 10 Jan | open |
-| Q9 | Physical hardware box (R-22, HKD 260–710) | **no** before the semi-final; decide during the in-person days if S3 is met | you + codex-b | 5 Jan | open |
-| Q10 | Enlarging the probe space (more angles/speeds) or adding a sensor channel | **frozen at 27 probes / 3 channels** — it defines identifiability (C3); change is an ADR + re-run eval | integrator | — | frozen |
-| Q11 | Does the qualifier accept a video only, or a repo link? | assume **both**; the wrap-up produces both | you | when Q1 is known | assumed |
+| # | Question | Answer / default | Status |
+|---|---|---|---|
+| Q1 | Deadline | **MVP due Mon 28 Dec 2026**; submission-ready Sun 27 Dec, freeze after. Semi-final 22–24 Jan 2027 (Guangzhou). Qualifier detail beyond the date is unknown. | **answered** — the ladder is re-paced (ADR-0004) |
+| Q2 | Hidden-world domain | **Team decision pending** — options scored in `docs/10-DOMAIN-OPTIONS.md` (recommendation: B = 2D board + 3D presentation). Repo currently assumes A (ADR-0001). Decide by **19 Dec** if changing (after that, B's rungs are re-work). | **open — team** |
+| Q3 | GitHub repo | `https://github.com/RioluMeltan/MTTWorldModel`, public, MIT (`LICENSE`) | **settled** |
+| Q4 | People, expertise, GPUs | **User = ML expert** (owns inference, `O` seat via OpenCode, RTX 5070) · **generalist** (Codex, `G`, RTX 3080) · **physics** (Codex, `B`, RTX 4080). One GPU each → tier-3 learned rungs (R-17/R-18) realistic in **January**, not before the MVP. | **answered** (ADR-0005) |
+| Q5 | Track | **World Model** | answered |
+| Q6 | Team size | 3 confirmed; **a 4th is possible, not confirmed**. Nothing depends on it — a new person needs a new seat column first (docs/02-CONTRACTS.md). | open, non-blocking |
+| Q7 | Name | **BLACK BOX** in the write-up/UI; repo is `MTTWorldModel` | settled |
+| Q8 | Repo visibility + licence | **public**, **MIT** | settled (`LICENSE` added; flip visibility on GitHub — only the user can) |
+| Q9 | Physical hardware box (R-22) | no before the MVP; decide in January / during the in-person days | open, non-blocking |
+| Q10 | Probe space + sensor channels | frozen at **27 probes / 3 channels** — it defines identifiability (C3); change is an ADR + re-run eval | frozen |
+| Q11 | What the qualifier wants | assume **repo link + video + short write-up** (`docs/09-WRAP-UP.md` produces all three) | assumed |
+| Q12 | Who pushes to GitHub | the user (account owner). The integrator commits locally and prints the command; teammates push their own branches. | settled |
+| Q13 | **Concepts / learning material** | every seat's technical concepts must be learnable without notes: list in `knowledge/CONCEPTS.md`, per-seat PDFs at each WRAP in `docs/learn/` — explained so a senior high school student can follow (docs/09 step 4). | **answered — required** |
 
-**Resolved by the boot scaffold (17 Dec 2026):** repo created and scaffolded; `.agents/skills/`
-used for repo skills (Codex loads them automatically from the repo root); package name `bbx`;
-`uv` for the environment; ADR-0001/0002/0003 written.
+**Boot scaffold facts (17 Dec):** `.agents/skills/` for repo skills (Codex auto-loads); package name
+`bbx`; `uv` for the environment; ADR-0001/0002/0003; licence MIT; GPU per person recorded above.

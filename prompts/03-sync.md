@@ -1,4 +1,4 @@
-SYNC — paste this into both Codex sessions (and run it yourself) at 12:00 and 20:00 HKT, or whenever main has moved.
+SYNC — paste this into the Codex sessions (the OpenCode seat gets the same steps in its session) at 09:30, 14:00 and 21:00 HKT during the MVP sprint (12:00 and 20:00 after the MVP), or whenever main has moved.
 
 1. `git fetch origin`
 2. On your feature branch: `git checkout main && git pull --rebase && git checkout -` then `git rebase main`.
