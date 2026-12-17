@@ -52,13 +52,15 @@ and is an "edge" case inside Codex CLI, while GPT-6.x shows best in Codex. Pract
 ## Mechanics
 **Branch** — `r/<RUNG>-<slug>`, e.g. `r/R-05-selectors`. Created from an up-to-date `main`.
 **Commit** — `[R-05] <imperative summary>`; one rung per branch; merge within a day of opening.
-**Claim** — append to `progress/<you>.md`: `CLAIM R-05 2026-12-18T09:10Z`. Never touch
-`docs/03-LADDER.md` — the integrator ticks `[~]` / `[x]` from those lines.
+**Claim** — append `CLAIM R-05 2026-12-18T09:10Z` to `progress/<you>.md`, and tick **your own** rung's
+Status cell in `docs/03-LADDER.md` (`[ ]` → `[~]`, then `[x]` when the acceptance passes). Narrow-edit
+that one cell; never touch another row. The owner of a stage's last rung also updates the STATE line
+(docs/11 §loop).
 **PR** — title `[R-05] selectors`; body = *what changed / acceptance output / known gaps*. If the
 acceptance command did not run, the PR is a draft and says so.
-**Merge** — squash-merge in dependency order by the integrator when the PR is green; on GitHub the
-user (who holds the account) clicks, or pushes from this machine. The owner resolves conflicts in
-their own files. A branch older than 24 h without a PR is rebased or dropped.
+**Merge** — the PR author squash-merges once the acceptance output is in the PR body (self-merge; the
+leader or integrator may block with a one-line comment — nobody waits for the integrator). The owner
+resolves conflicts in their own files. A branch older than 24 h without a PR is rebased or dropped.
 **Blocked** — append `BLOCKED R-11 waiting on R-04 (<codex-b>)` and take the next unblocked rung.
 Do not start a rung whose deps are `[ ]`; do not "temporarily stub" another owner's module.
 **Contract change** — ADR first (`docs/adr/0000-template.md`), PR containing only the ADR +
@@ -69,8 +71,7 @@ Do not start a rung whose deps are `[ ]`; do not "temporarily stub" another owne
 OpenCode v2.5.1, model `deepseek/deepseek-flash`, session `bbx-inference`, working dir this repo.
 Run it from PowerShell (see `prompts/opencode/README.md` for the exact command). Rules:
 one **module prompt** per run (R-03 + R-05 together = one module; OpenCode re-plans per prompt, so
-micro-prompts waste tokens); prompt files in `prompts/opencode/`; **commit, do not push** — the user
-reviews `git diff`, runs `uv run pytest -q && uv run bbx verify`, then pushes. The user is the ML
+micro-prompts waste tokens); prompt files in `prompts/opencode/`; **commit, do not push** — the user reviews `git diff`, runs `uv run pytest -q && uv run bbx verify`, ticks the two Status cells and pushes (the user is the merge on this machine). The user is the ML
 expert: they read and own the posterior/selector maths, not just the diff.
 
 ## Sync cadence (three machines, no shared filesystem)
@@ -90,7 +91,7 @@ seat does exactly this
 | your plan | what we do instead | why |
 |---|---|---|
 | one repo all three push to | one repo, **path ownership** + one branch per rung | three agents on one branch overwrite each other with no error — the damage is silent |
-| one progress doc everyone ticks in | per-agent append-only logs; the integrator is the **single writer** of `docs/03-LADDER.md` | a shared checklist is a merge conflict on every single commit |
+| one progress doc everyone ticks in | per-agent append-only logs; each seat ticks only the Status cell of its own ladder row | a shared checklist conflicts on every commit; a single-cell tick is a one-line diff in a row nobody else touches |
 | "ladder never stops" | ladder keeps growing, but it has **ship lines S1–S3** and a rule that nothing from tier 3 opens before S2 | an open-ended ladder lets a team climb to QoL while the five demo beats are unbuilt |
 | one prompt per teammate at the start | start prompt **plus** a sync prompt **plus** an end prompt | without a sync prompt three agents drift and re-do each other's work; without an end protocol an agent mid-rung does not stop cleanly |
 | "end is not stringent" | a written freeze protocol (`docs/09-WRAP-UP.md`) and a fixed submission-ready date | "we'll wrap up when it feels done" is how hackathons submit at 04:00 with a broken demo |

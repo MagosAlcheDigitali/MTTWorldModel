@@ -7,5 +7,5 @@ WRAP — stop coding now. Do exactly this, in order, and nothing else.
    DONE <rungs finished since the last WRAP, each with its acceptance result>
    HALF <rungs partly done: what works, what is behind a flag, what is untested>
    NOT VERIFIED <anything you believe but did not measure>
-4. Do not edit docs/03-LADDER.md, docs/RESULTS.md, or anyone else's files — the integrator merges.
+4. Tick the Status cells of your own finished rows; do not edit docs/RESULTS.md or anyone else's files.
 5. Reply with: branch name, PR link, 3 bullets of what works, 1 bullet of what does not.

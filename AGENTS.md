@@ -10,12 +10,13 @@ the table below. Seat letters: `O` opencode (inference), `G` generalist, `B` phy
 1. `docs/00-BRIEF.md` — what and why.
 2. `docs/01-PRINCIPLES.md` — hard rules; a PR that breaks one fails.
 3. `docs/02-CONTRACTS.md` — ownership and the frozen seam (`bbx/contracts.py`).
-4. `docs/03-LADDER.md` — your rungs, their acceptance tests, ship lines.
+4. `docs/03-LADDER.md` — **the queue**: its `STATE` line is the first thing you read; your rungs and
+   their acceptance tests are the rows with your owner letter.
 5. `docs/05-EVALUATION.md` before touching any number; `docs/06-DEMO-90S.md` before any UI work.
-6. `docs/11-ROADMAP.md` — the gate order, the leader's decisions, and how to pick "what next". Read it
-   before claiming anything across a stage boundary. **A stage opens only when the leader says so.**
+6. `docs/11-ROADMAP.md` — the gate order and the self-sustaining loop: how a stage opens by itself
+   when its evidence is green, and what the leader can HOLD / CUT / PARK / REASSIGN / WRAP.
 
-Skills live in `.agents/skills/` and load on demand: `rung` (claim → branch → acceptance → log → PR),
+Skills in `.agents/skills/` load on demand: `rung` (claim → branch → acceptance → merge → log),
 `sync` (before new work or on conflict), `eval-gate` (before claiming a number), `domain` (terms),
 `demo` (the 90-second script).
 
@@ -26,24 +27,37 @@ Skills live in `.agents/skills/` and load on demand: `rung` (claim → branch �
 | `bbx/loop.py` `bbx/metrics.py` `bbx/evals.py` `bbx/cli.py` `bbx/ui/**` `tests/test_loop.py` `tests/test_metrics.py` `tests/fixtures/**` | **G** generalist (codex-a) |
 | `bbx/belief.py` `bbx/selectors.py` `bbx/identify.py` `bbx/smc.py` `bbx/surrogate.py` `bbx/amortized.py` `tests/test_belief.py` `tests/test_selectors.py` `tests/test_identify.py` | **O** opencode seat |
 | `bbx/sim.py` `bbx/family.py` `bbx/changes.py` `bbx/resistors.py` `tests/test_sim.py` `tests/test_family.py` `tests/test_changes.py` | **B** physics (codex-b) |
-| `bbx/contracts.py` `bbx/verify.py` `tests/test_contracts.py` `tests/test_boot.py` `docs/**` `prompts/**` `.agents/skills/**` `knowledge/**` | **I** integrator — changes go through an ADR; the integrator writes no code |
-| `progress/<each own file>` | each seat appends to its own |
+| `bbx/contracts.py` `bbx/verify.py` `tests/test_contracts.py` `tests/test_boot.py` `docs/**` `prompts/**` `.agents/skills/**` `knowledge/**` | **I** integrator — changes go through an ADR; writes no code |
+| `docs/03-LADDER.md` | every seat may edit **only the Status cell of its own rung's row** (and the `STATE` line when closing a stage) |
+| `progress/<seat>.md` | each seat appends to its own file only |
 
 ## Hard rules
 1. Edit only files you own. A contract change starts as `docs/adr/NNNN-*.md` and the integrator lands it first.
-2. Never edit `docs/03-LADDER.md` and never edit another agent's progress file. Claim by appending to `progress/<you>.md`.
+2. Tick **your own** ladder row's Status cell: `[ ]` → `[~]` in your claim commit, `[~]` → `[x]` when
+   the acceptance test passes. Never touch another row; never edit another seat's progress file.
+   Claim by appending `CLAIM R-xx <UTC>` to `progress/<you>.md`.
 3. The inference path never sees the hidden `WorldSpec`; it receives `Observation`s only. No hidden features in a `/world` API response.
 4. No number in prose without a command behind it: `uv run bbx eval …` → `docs/RESULTS.md`.
-5. Branch `r/<RUNG>-<slug>`, commits `[R-05] …`, one rung per branch, merge within a day.
+5. Branch `r/<RUNG>-<slug>`, commits `[R-05] …`, one rung per branch. Open the PR, and **squash-merge
+   it yourself once the acceptance output is in the body** — the leader or the integrator may block
+   with a one-line comment; otherwise nobody waits.
 6. A rung without an acceptance test is not a rung — add the test, or ask the integrator.
-7. Do not claim a rung from a stage the leader (the user) has not opened with `GATE … PASSED — open
-   stage N` (docs/11-ROADMAP.md). Your own stage's empty queue means: review, report, wait.
+7. Claim only from the **open stage** named in the `STATE` line of `docs/03-LADDER.md`. Dep `[ ]` →
+   `BLOCKED R-xx waiting on R-yy (<seat>)` and take the next unblocked rung. Your open-stage queue is
+   empty → report `queue empty — awaiting gate`, review an open PR, wait. Never start a closed stage.
+8. **You land a stage's last rung** (all rows `[x]` or `[!]`): run the gate evidence command
+   (`docs/11-ROADMAP.md` §the stages), paste its output into `progress/<you>.md` as `GATE Sx …`, set
+   the `STATE` line to the next stage — the next stage is then open for everyone. Evidence not green
+   → write `GATE Sx FAILED <what is missing>` and do not open. Do not do this if the leader posted `HOLD`.
+9. The leader's one-line calls in chat override the default: `HOLD STAGE N` · `RELEASE` · `CUT R-xx` ·
+   `PARK <idea>` · `REASSIGN R-xx → <seat>` · `WRAP` · `DOMAIN: A|B` · `OPEN STAGE 4|5` · `PULL R-xx`.
+   Obey them and record a `NOTE` line in your progress file.
 
 ## Commands
 `uv sync` · `uv run pytest` · `uv run bbx verify` · `uv run bbx demo --scenario mini --budget 6` · `uv run bbx eval --n-worlds 50 --budget 8 --seed 0`
 
 ## When you finish a rung
-Run the acceptance test. Commit. Push the branch and open a PR titled `[R-05] <rung>`, body:
-what changed / acceptance output / known gaps. Append one line to `progress/<you>.md`:
-`DONE R-05 <short sha> <one-line result>`. Then claim the next rung whose deps are done.
-Report in 5 lines: rung id · what passed · what is unverified · next rung · blocker.
+Run the acceptance test. Commit. Push the branch; open a PR titled `[R-05] <rung>` with body: what
+changed / acceptance output / known gaps; tick your row `[x]`; merge it. Append `DONE R-05 <short sha>
+<one-line result>` to `progress/<you>.md`. Claim your next rung (rule 7). Report in 5 lines: rung id ·
+what passed · what is unverified · next rung · blocker.

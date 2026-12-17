@@ -1,6 +1,8 @@
 # 0002 · One repo, path ownership, a single-writer ladder
 
-**Status:** accepted · seat list amended by 0005 (four owners; integrator writes no code)
+**Status:** accepted · seat list amended by 0005 (four owners; integrator writes no code) · ladder
+single-writer and integrator-merge rules amended by 0006 (owner ticks own row, author self-merges,
+gates auto-advance)
 **Date:** 2026-12-17
 **Owner:** integrator
 

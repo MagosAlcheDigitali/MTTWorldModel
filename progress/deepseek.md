@@ -14,3 +14,6 @@
 2026-12-17T13:20Z HARDWARE/TIMING: physics home PC (~3070) only from 27 Dec (WRAP day) -> no rung may depend on it; B tier-2 incl. R-13 injection lands by 25 Dec, B FINAL on the evening of 26 Dec (docs/09). Generalist laptop slightly better than physics' -> physics laptop = slowest (R-04 gate), generalist laptop runs the eval (R-07 < 5 min), demo recorded/played on user's 5070 laptop.
 
 2026-12-17T13:45Z DOCS: docs/11-ROADMAP.md (gate-driven stages 0-6, per-seat full queue, the leader's loop, 'how a seat picks what next'); R-38 final pack & freeze = the last rung added to the ladder; tier 3/4 headings now gate-based (no dates); pointers added in AGENTS.md, README, prompts 01/02, prompts/opencode/README.
+
+2026-12-17T14:05Z SELF-SUSTAINING (ADR-0006): each seat ticks its own ladder row; PR author self-merges on green; stages 1→2→3→R-38 auto-advance on gate evidence via the STATE line; the leader keeps HOLD/CUT/PARK/REASSIGN/WRAP/DOMAIN/OPEN STAGE 4|5. Updated: AGENTS.md, docs/11-ROADMAP.md, docs/03-LADDER.md (STATE line), docs/07, docs/02, skills rung+sync, prompts 01/02/04-end, prompts/opencode p1/p2 + README, progress/README.
+2026-12-17T14:05Z STATE: user ran OpenCode p1 → R-03 and R-05 ticked [~] (stage 1 open).

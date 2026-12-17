@@ -34,7 +34,8 @@ The Codex seats get `prompts/04-end.md`; the OpenCode seat gets the same text in
    edit a table to match prose.
 3. `uv run bbx demo --scenario all --seed 0 --record demo-out/90s.mp4`; watch it once against
    `docs/06-DEMO-90S.md`; time it (≤ 90 s).
-4. Tick `docs/03-LADDER.md` from `FINAL` lines; mark `HALF` as `[!]` with a one-line note.
+4. Reconcile `docs/03-LADDER.md` with the `FINAL` lines (owners should already have ticked); mark any
+   `HALF` row `[!]` with a one-line note; set the STATE line.
 5. Tag `v<YYYYMMDD>`; print the push/tag commands for the user (they hold the GitHub account).
 
 ## Step 3 — the submission package (in the repo + one video)

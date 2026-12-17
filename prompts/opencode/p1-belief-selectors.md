@@ -11,8 +11,9 @@ bbx/contracts.py · bbx/belief.py · bbx/selectors.py · tests/test_contracts.py
 
 Do:
 1. Audit the two stubs and bbx/contracts.py; list what exists and what is missing. Do NOT edit
-   bbx/contracts.py, bbx/sim.py, bbx/family.py, bbx/loop.py or anything in docs/ — if the contract
-   lacks something you need, stop and report exactly what is missing.
+   bbx/contracts.py, bbx/sim.py, bbx/family.py, bbx/loop.py or anything in docs/ except the Status
+   cells of your own rows (R-03, R-05) in docs/03-LADDER.md (tick `[~]` on claim, `[x]` on done) —
+   if the contract lacks something you need, stop and report exactly what is missing.
 2. R-03 — ExactBelief(worlds, predictor, log_prior=None) in bbx/belief.py.
    - predictor is the contracts.Predictor callable: predictor(worlds, probes) -> ndarray (W, P, 3)
      of noiseless observation vectors; for one probe pass [probe].
@@ -42,7 +43,8 @@ Do:
 
 Constraints
 - Edit only bbx/belief.py, bbx/selectors.py, tests/test_belief.py, tests/test_selectors.py,
-  progress/opencode.md. numpy only — no new dependency. No unseeded randomness.
+  progress/opencode.md, and the Status cells of rows R-03 and R-05 in docs/03-LADDER.md. numpy only
+  — no new dependency. No unseeded randomness.
 - Do not import bbx.sim from bbx/belief.py or bbx/selectors.py — the predictor is passed in.
 - Branch r/R-03-R-05-inference-core from main. Commit with prefixes "[R-03] …" and "[R-05] …".
   **Commit; do not push** — the user reviews and pushes.

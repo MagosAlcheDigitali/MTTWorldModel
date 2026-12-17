@@ -14,7 +14,7 @@ Seats (renamed 17 Dec, ADR-0005): `O` opencode · `G` generalist (`codex-a`) · 
 | `bbx/sim.py` `bbx/family.py` `bbx/changes.py` `bbx/resistors.py` `tests/test_sim.py` `tests/test_family.py` `tests/test_changes.py` | **B** (physics, codex-b) | R-01, R-02, R-04, R-13\*, R-21, R-22, R-25 |
 | `bbx/contracts.py` `bbx/verify.py` `tests/test_contracts.py` `tests/test_boot.py` `docs/**` `prompts/**` `.agents/skills/**` `knowledge/**` | **I** integrator — writes no code; contract edits land only through an ADR | R-00 |
 | `progress/<each own>` | each seat appends to its own | — |
-| `docs/03-LADDER.md` | **I only, single writer** | — |
+| `docs/03-LADDER.md` | each seat edits **only the Status cell of its own row** (and the STATE line when closing a stage) | — |
 
 \* shared rungs: the owner column names who writes the code; the integrator wires the loop/UI side.
 **Nobody** but its owner edits a file; readers may import anything. If you need a change in

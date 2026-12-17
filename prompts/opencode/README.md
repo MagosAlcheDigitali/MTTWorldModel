@@ -33,8 +33,9 @@ uv run bbx verify         # the two modules should now read "implemented"
 git diff main...HEAD | less       # read it — the user owns the maths, not just the diff
 git push -u origin r/R-03-R-05-inference-core     # you push; OpenCode only commits
 ```
-Then either open a PR (the integrator ticks `docs/03-LADDER.md` from your `DONE` lines in
-`progress/opencode.md`) or merge locally and push `main`.
+Then open a PR (or merge locally) and push. The OpenCode seat ticks **its own** R-03/R-05 Status
+cells in `docs/03-LADDER.md` in the same commit (`[ ]`→`[~]` claimed, `[~]`→`[x]` done) — nobody
+waits for the integrator to tick the ladder.
 
 ## Run order
 | prompt | rungs | when |

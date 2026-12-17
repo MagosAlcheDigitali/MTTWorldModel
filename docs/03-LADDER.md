@@ -1,12 +1,21 @@
 # 03 · The ladder — the work queue
 
+**STATE (the first thing a seat reads; any seat may update it only per the rule below):**
+`STAGE 1 open · gate passed: — · next gate: S1 · last evidence: —`
+
 **How to read this file.** Every rung has a permanent ID, one owner, the rungs it depends on, and
 a *falsifiable* acceptance test. Work top to bottom inside a tier; a rung is claimable when its
-deps are `[x]`, its status is `[ ]`, and its owner is you.
+deps are `[x]`, its status is `[ ]`, its owner is you, and its stage is open.
 
-**Status legend:** `[ ]` todo · `[~]` claimed (see `progress/<owner>.md`) · `[x]` done · `[!]` blocked.
-**Only the integrator edits this file.** Agents claim in `progress/<you>.md`; the integrator ticks
-`[~]`/`[x]` when it reads `CLAIM`/`DONE` lines there (see `docs/07-WORKFLOW.md`).
+**Status legend:** `[ ]` todo · `[~]` claimed · `[x]` done · `[!]` cut by the leader.
+**Who edits this file:** a seat edits **only the Status cell of its own rung's row** — tick `[~]`
+when you claim (in the claim commit), `[x]` when the acceptance test passes. Never touch another
+row. The seat that lands a stage's last rung runs the gate command, writes `GATE Sx …` in its
+`progress/<seat>.md`, and rewrites the STATE line above — that opens the next stage (docs/11 §loop).
+The leader may set `[!]` (cut) or `HOLD`; the integrator spot-checks. Nobody waits for the integrator.
+
+**Auto-advance:** stages 1→2→3→R-38 open automatically on green gate evidence. Stages 4 and 5 only the
+leader opens. Seats obey a `HOLD` / `CUT` / `REASSIGN` line from the leader; the integrator records it.
 
 **Estimate:** S ≤ 1 h · M 2–4 h · L half a day to a day · XL multi-day.
 **Owner:** `O` opencode seat (inference — the user's machine, DeepSeek via OpenCode; `prompts/opencode/`) · `G` generalist (`codex-a`, Codex — product surface) · `B` physics (`codex-b`, Codex) · `I` integrator (`deepseek`, docs only, no code).
@@ -21,9 +30,9 @@ deps are `[x]`, its status is `[ ]`, and its owner is you.
 **Discipline:** nothing from tier 3 opens before S2; nothing from tier 4 before S3. If the schedule
 slips, cut from the bottom of the tier being worked on, never from tier 2's C3 beat (R-11/R-12).
 
-**Reading order for agents:** this file is the queue; `docs/11-ROADMAP.md` is the gate order (which
-stage may open, and the leader's decision at each gate). Do not claim a rung from a stage the leader
-has not opened.
+**Reading order for agents:** this file is the queue; `docs/11-ROADMAP.md` is the gate order and the
+self-sustaining loop (auto-advance on green evidence, the leader's holds). A stage is open when it is
+the open stage in the STATE line.
 
 **MVP clock (ADR-0004):** MVP due **Mon 28 Dec 2026** → S1 by 20 Dec, S2 by 26 Dec, freeze 27 Dec.
 **Domain is open (docs/10-DOMAIN-OPTIONS.md):** a domain change touches only the `B` rows — R-01 sim,
@@ -51,9 +60,9 @@ eval harness runs on the **generalist's laptop**; the 90 s demo is recorded and 
 |---|---|---|---|---|---|---|
 | R-01 | **sim-core** — `BoardSimulator.run`: walls, peg circle bounce, wall block, friction decay, exit line, `T_MAX` timeout | B | R-00 | `tests/test_sim.py` green on all seven: (1) empty board, angle 0, entry 1 → `exit_x == entry_x`, `exit_speed == launch speed` (1e-6); (2) a world mirrored left-right mirrors `exit_x`; (3) `exit_speed ≤ launch speed` always; (4) same input → same output; (5) a peg on the straight path moves `exit_x` by > 0.2 vs the empty board; (6) the same world with a friction cell on the path has lower `exit_speed`; (7) a ball trapped between walls returns `timeout=True` with `flight_time ≤ T_MAX` | M | [ ] |
 | R-02 | **family** — the grammar: `enumerate_family`, `sample_family`, `log_prior` | B | R-00 | `tests/test_family.py`: `len(enumerate_family(default)) == 1320` and equals `C(12,1)·C(11,1)·C(10,1)`; every world canonical with exactly 1 peg + 1 wall + 1 friction on distinct slots; all distinct; `sample_family(50)` ⊂ family and distinct; `exp(log_prior).sum() == 1` | S | [ ] |
-| R-03 | **belief** — `ExactBelief(worlds, predictor, log_prior=None)`: Gaussian likelihood on masked channels; `posterior`, `entropy`, `update`, `map_index` | O | R-00 | `tests/test_belief.py` with a **stub predictor** (a dict of vectors, no simulator needed): 2-world hand-computed Bayes matches to 1e-12; an observation that differs only in an unobserved channel leaves the posterior unchanged; posterior sums to 1; entropy falls after an informative observation; `update` returns a new object and leaves the old one intact | S | [ ] |
+| R-03 | **belief** — `ExactBelief(worlds, predictor, log_prior=None)`: Gaussian likelihood on masked channels; `posterior`, `entropy`, `update`, `map_index` | O | R-00 | `tests/test_belief.py` with a **stub predictor** (a dict of vectors, no simulator needed): 2-world hand-computed Bayes matches to 1e-12; an observation that differs only in an unobserved channel leaves the posterior unchanged; posterior sums to 1; entropy falls after an informative observation; `update` returns a new object and leaves the old one intact | S | [~] |
 | R-04 | **predict-grid** — `simulate_grid(worlds, probes) → float64 (W, P, 3)` + a timing check | B | R-01 | `tests/test_sim.py -k grid`: shape `(100, 27, 3)`; each entry equals `run(...).vector()` within 1e-9; the default family × 27 probes completes in **< 10 s on the physics seat's laptop** — the slowest machine; print the time and the box. If it misses, report it, do not shrink N | M | [ ] |
-| R-05 | **selectors** — `RandomSelector(seed)`, `MaxDisagreementSelector`, `ExpectedInfoGainSelector`; `Selection.rationale` carries the number that drove the choice | O | R-03 | `tests/test_selectors.py` with a stub predictor: a 2-world × 2-probe toy where only probe B separates the worlds → `eig` and `disagreement` pick B, `random(seed=0)` is reproducible; `rationale["expected_info_bits"]` equals the recomputed entropy drop to 1e-9; a probe where both worlds agree scores ≈ 0 bits; EIG never exceeds `log2(n_worlds)`. **EIG definition:** `H(p) − Σ_i p_i·H(p(·|y_i))`, `y_i` = world i's noiseless prediction on the masked channels (exact without noise, stated approximation with it; in the docstring) | M | [ ] |
+| R-05 | **selectors** — `RandomSelector(seed)`, `MaxDisagreementSelector`, `ExpectedInfoGainSelector`; `Selection.rationale` carries the number that drove the choice | O | R-03 | `tests/test_selectors.py` with a stub predictor: a 2-world × 2-probe toy where only probe B separates the worlds → `eig` and `disagreement` pick B, `random(seed=0)` is reproducible; `rationale["expected_info_bits"]` equals the recomputed entropy drop to 1e-9; a probe where both worlds agree scores ≈ 0 bits; EIG never exceeds `log2(n_worlds)`. **EIG definition:** `H(p) − Σ_i p_i·H(p(·|y_i))`, `y_i` = world i's noiseless prediction on the masked channels (exact without noise, stated approximation with it; in the docstring) | M | [~] |
 | R-06 | **loop** — `run_episode(hidden, simulator, selector, family=…, budget=…) → EpisodeTrace` | G | R-02, R-03, R-05 | `uv run bbx demo --scenario mini --budget 6` prints the trace; at seed 0, MAP ∈ true equivalence class in ≤ 6 probes; `tests/test_loop.py`: a spy selector asserts it never receives a `WorldSpec` equal to the hidden world (no-leak rule 2); trace JSON round-trips; `demo` exits 0 | M | [ ] |
 | R-07 | **eval v1** — `run_eval` + `bbx/metrics.py`: the four baselines × metrics table into `docs/RESULTS.md` | G | R-06 | `uv run bbx eval --n-worlds 50 --budget 8 --seed 0` writes a RESULTS.md table with rows random / fixed / map_only / eig and columns probes_to_identify, solved@B, top1_acc, cf_rmse_x, cf_rmse_speed, ece; completes < 5 min **on the generalist's laptop** (the machine that runs it) and a second run reproduces the same numbers | M | [ ] |
 | R-08 | **ui v1** — FastAPI + one static page with a canvas: candidate worlds, posterior bars, the last rationale, the entropy history | G | R-06 | `uv run bbx demo --serve --trace tests/fixtures/trace_mini.json` → 127.0.0.1:8000 shows a trace from candidate set (1 320 worlds) to a posterior; browser console has no errors; page reads only `EpisodeTrace` JSON (`docs/04` rule I3). **Unblocked at boot:** build against your own fixture trace (`tests/fixtures/trace_mini.json`), then swap to the live `mini` episode when R-06 lands | M | [ ] |

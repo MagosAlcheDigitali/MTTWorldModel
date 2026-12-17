@@ -1,8 +1,9 @@
 # progress/ — append-only claim ledger
 
-One file per seat: `deepseek.md`, `codex-a.md`, `codex-b.md`. **Append to your own file only.**
-The integrator reads these lines and ticks `docs/03-LADDER.md` (`[ ]` → `[~]` → `[x]`); agents
-never edit the ladder themselves.
+One file per seat: `deepseek.md` (I) · `opencode.md` (O) · `codex-a.md` (G) · `codex-b.md` (B).
+**Append to your own file only.** Each seat ticks **its own** rung row in `docs/03-LADDER.md`
+(`[ ]` → `[~]` → `[x]`) in the same commit; the progress lines are the audit trail the integrator
+spot-checks (and the record of `GATE Sx` lines).
 
 ## Line grammar (one line per event, UTC time)
 | first word | when | example |
