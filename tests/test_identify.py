@@ -11,7 +11,7 @@ import numpy as np
 import pytest
 
 from bbx.contracts import Probe, ProbeSpace, WorldSpec
-from bbx.identify import equivalence_classes, unresolved
+from bbx.identify import equivalence_classes, sensor_advisor, unresolved
 
 
 class StubPredictor:
@@ -123,3 +123,61 @@ def test_unresolved_returns_map_class_only_when_it_has_multiple_members():
     classes = [[0, 2], [1], [3, 4]]
     assert unresolved(DummyBelief(0), classes) == [0, 2]
     assert unresolved(DummyBelief(1), classes) == []
+
+
+PROBE_WHERE_RE = re.compile(r"entry=(-?\d+), angle=(-?[\d.]+), speed=(-?[\d.]+)")
+
+
+def _probe_from_where(where: str) -> Probe:
+    match = PROBE_WHERE_RE.search(where)
+    assert match is not None, f"cannot parse probe advice where={where!r}"
+    entry, angle, speed = match.groups()
+    return Probe(entry=int(entry), angle=float(angle), speed=float(speed))
+
+
+def test_sensor_advisor_ranks_top_advice_that_splits_class_into_singletons():
+    probes = list(ProbeSpace().probes())
+    worlds = [WorldSpec(label="W0"), WorldSpec(label="W1"), WorldSpec(label="W2")]
+    table: dict[tuple[str, Probe], list[float]] = {}
+    for probe in probes:
+        for label in ("W0", "W1", "W2"):
+            table[(label, probe)] = [3.0, 2.0, 1.0]
+
+    def extra_probe_response(world: WorldSpec, probe: Probe) -> list[float]:
+        x = {"W0": 1.0, "W1": 4.0, "W2": 7.0}[world.label]
+        return [x, 2.0, 1.0 + 0.01 * probe.entry]
+
+    predictor = StubPredictor(table, fallback=extra_probe_response)
+    classes = equivalence_classes(worlds, probes, predictor)
+    assert classes == [[0, 1, 2]]
+
+    advice = sensor_advisor(worlds, probes, predictor, classes[0])
+
+    assert advice
+    expected_keys = {"kind", "where", "info_bits", "cost"}
+    for item in advice:
+        assert set(item) == expected_keys
+        assert isinstance(item["kind"], str)
+        assert isinstance(item["where"], str)
+        assert type(item["info_bits"]) is float
+        assert type(item["cost"]) is float
+        assert item["cost"] > 0.0
+        assert 0.0 < item["info_bits"] <= math.log2(len(classes[0])) + 1e-12
+    json.dumps(advice)
+
+    scores = [item["info_bits"] / item["cost"] for item in advice]
+    assert scores == sorted(scores, reverse=True)
+
+    top = advice[0]
+    assert top["kind"] == "probe"
+    assert top["info_bits"] == pytest.approx(math.log2(3), abs=1e-12)
+    top_probe = _probe_from_where(top["where"])
+    split = equivalence_classes(worlds, [top_probe], predictor)
+    assert split == [[0], [1], [2]]
+
+
+def test_sensor_advisor_returns_empty_for_singleton_class():
+    probe = Probe(entry=0, angle=0.0, speed=2.0)
+    worlds = [WorldSpec(label="W0")]
+    predictor = StubPredictor({("W0", probe): [1.0, 2.0, 3.0]})
+    assert sensor_advisor(worlds, [probe], predictor, [0]) == []
