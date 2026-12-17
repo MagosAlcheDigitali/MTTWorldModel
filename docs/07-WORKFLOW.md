@@ -14,6 +14,12 @@ Seat letters `O`/`G`/`B`/`I` are the Owner column of `docs/03-LADDER.md`.
 
 Ownership is a column in `docs/02-CONTRACTS.md`; edits outside it fail review.
 
+**Machines (17 Dec).** Physics laptop = the slowest machine → perf gate (R-04 `< 10 s`), and the
+physics home PC (~3070) is only reachable from 27 Dec → nothing may depend on it. Generalist laptop
+= slightly faster, no GPU → runs the eval harness (`bbx eval --n-worlds 50` < 5 min). User's RTX 5070
+laptop = the demo machine (records `demo-out/90s.mp4`, plays it live) — everything through the MVP is
+CPU-only numpy, so no torch/CUDA installs before 28 Dec.
+
 ## Why the work is split this way (the evidence, read 17 Dec 2026)
 Artificial Analysis, Coding Agent Index comparison Codex vs DSH
 (`artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-deepseek-harness`), and the

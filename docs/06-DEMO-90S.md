@@ -3,8 +3,9 @@
 The script is written **before** the code. If a rung does not appear in a beat below, it does not
 get built before S2. Every beat maps to rungs, so "done" is checkable.
 
-Assume the projector, the demo laptop, `uv run bbx demo --serve --scenario all --seed 0`, and one
-pre-recorded backup `demo-out/90s.mp4` on the desktop. Total ≤ 1:30.
+Assume the projector, **the demo laptop (the user's RTX 5070 laptop — it records the backup and plays
+it)**, `uv run bbx demo --serve --scenario all --seed 0`, and one pre-recorded backup
+`demo-out/90s.mp4` on the desktop. Total ≤ 1:30.
 
 | t (s) | what the judge sees | what is said (one sentence) | rungs |
 |---|---|---|---|

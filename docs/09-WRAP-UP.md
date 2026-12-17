@@ -10,6 +10,8 @@ by the user saying **WRAP** to the Codex sessions and to the OpenCode seat.
 ## Step 1 — every seat, on WRAP
 The Codex seats get `prompts/04-end.md`; the OpenCode seat gets the same text in its session
 (the user pastes it). The seat does, in order:
+**Seat B timing:** the physics person is back at the home PC on 27 Dec (WRAP day) — its `FINAL` block and PR are written on the **evening of 26 Dec**; after that, nothing before the submission depends on their machine.
+
 1. **Stop.** No new rung, no new file. If the current rung passes its acceptance test, commit it;
    if not, commit it on its branch as `wip: [R-xx] …` and say so.
 2. Push your branch (teammates) or **commit only** (OpenCode seat — the user reviews and pushes).

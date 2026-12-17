@@ -10,3 +10,5 @@
 2026-12-17T12:40Z ANSWERS: GPUs believed swapped (generalist 4080 / physics 3080) — either fine, stronger may run physics; pitch + learning packs allocated by expertise (ML person = AI + CS). Q11 = all three deliverables. Updated docs/08, knowledge/CONCEPTS.md, docs/09.
 
 2026-12-17T13:05Z HARDWARE CORRECTED (docs/08 Q4; ADR-0004/0005 amended): user RTX 5070 Laptop 8GB / 32GB RAM / no torch; generalist work laptop, NO GPU; physics weak laptop now + home desktop ~RTX 3070 (unconfirmed). Nothing in tiers 1-2 needs a GPU; no torch/CUDA before the MVP; R-04 timing gate now measured on the physics laptop (<10 s).
+
+2026-12-17T13:20Z HARDWARE/TIMING: physics home PC (~3070) only from 27 Dec (WRAP day) -> no rung may depend on it; B tier-2 incl. R-13 injection lands by 25 Dec, B FINAL on the evening of 26 Dec (docs/09). Generalist laptop slightly better than physics' -> physics laptop = slowest (R-04 gate), generalist laptop runs the eval (R-07 < 5 min), demo recorded/played on user's 5070 laptop.
