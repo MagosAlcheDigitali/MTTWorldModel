@@ -42,6 +42,10 @@ Then either open a PR (the integrator ticks `docs/03-LADDER.md` from your `DONE`
 | `p1-belief-selectors.md` | R-03 + R-05 | now — unblocked at boot (uses a stub predictor) |
 | `p2-identifiability.md` | R-11 + R-12 | after p1 is merged (needs the R-05 EIG definition) |
 
+After p2 the O queue continues with R-16 → R-17 → R-18 (stage 3, opens after gate S2 + submission),
+then the leader may reassign. The gate order and the full per-seat queue are in `docs/11-ROADMAP.md`:
+do not start a rung from a stage the leader has not opened.
+
 One **module prompt per run** — OpenCode re-plans on every build prompt, so do not send micro-prompts
 or a second rung in the same prompt. A status question ("what did you change?") is an information
 prompt — just ask, without a build prompt. Commit; do not push. Do not start the next rung yourself.

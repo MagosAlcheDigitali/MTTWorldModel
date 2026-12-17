@@ -12,6 +12,8 @@ the table below. Seat letters: `O` opencode (inference), `G` generalist, `B` phy
 3. `docs/02-CONTRACTS.md` — ownership and the frozen seam (`bbx/contracts.py`).
 4. `docs/03-LADDER.md` — your rungs, their acceptance tests, ship lines.
 5. `docs/05-EVALUATION.md` before touching any number; `docs/06-DEMO-90S.md` before any UI work.
+6. `docs/11-ROADMAP.md` — the gate order, the leader's decisions, and how to pick "what next". Read it
+   before claiming anything across a stage boundary. **A stage opens only when the leader says so.**
 
 Skills live in `.agents/skills/` and load on demand: `rung` (claim → branch → acceptance → log → PR),
 `sync` (before new work or on conflict), `eval-gate` (before claiming a number), `domain` (terms),
@@ -34,6 +36,8 @@ Skills live in `.agents/skills/` and load on demand: `rung` (claim → branch �
 4. No number in prose without a command behind it: `uv run bbx eval …` → `docs/RESULTS.md`.
 5. Branch `r/<RUNG>-<slug>`, commits `[R-05] …`, one rung per branch, merge within a day.
 6. A rung without an acceptance test is not a rung — add the test, or ask the integrator.
+7. Do not claim a rung from a stage the leader (the user) has not opened with `GATE … PASSED — open
+   stage N` (docs/11-ROADMAP.md). Your own stage's empty queue means: review, report, wait.
 
 ## Commands
 `uv sync` · `uv run pytest` · `uv run bbx verify` · `uv run bbx demo --scenario mini --budget 6` · `uv run bbx eval --n-worlds 50 --budget 8 --seed 0`

@@ -21,6 +21,10 @@ deps are `[x]`, its status is `[ ]`, and its owner is you.
 **Discipline:** nothing from tier 3 opens before S2; nothing from tier 4 before S3. If the schedule
 slips, cut from the bottom of the tier being worked on, never from tier 2's C3 beat (R-11/R-12).
 
+**Reading order for agents:** this file is the queue; `docs/11-ROADMAP.md` is the gate order (which
+stage may open, and the leader's decision at each gate). Do not claim a rung from a stage the leader
+has not opened.
+
 **MVP clock (ADR-0004):** MVP due **Mon 28 Dec 2026** → S1 by 20 Dec, S2 by 26 Dec, freeze 27 Dec.
 **Domain is open (docs/10-DOMAIN-OPTIONS.md):** a domain change touches only the `B` rows — R-01 sim,
 R-02 family, R-04 grid, R-21 second domain. The `O` inference rungs are domain-agnostic (they take a
@@ -72,7 +76,7 @@ can run the demo from the README in under 2 minutes.
 **S2 gate:** record one uninterrupted 90-second run(screen capture) and watch it with the script in
 `docs/06-DEMO-90S.md` open. If a beat is unclear to someone who has not read the docs, it is not done.
 
-## Tier 3 — Depth a technical judge can pull on → **S3** · **January only** (after the MVP is submitted)
+## Tier 3 — Depth a technical judge can pull on → **S3** · opens after gate S2 + the submission (docs/11)
 
 | ID | Rung | Owner | Deps | Acceptance (falsifiable) | Est | Status |
 |---|---|---|---|---|---|---|
@@ -86,7 +90,7 @@ can run the demo from the README in under 2 minutes.
 **S3 gate:** `uv run bbx report-check` → 0, and someone who is not the author reads the write-up's
 result table and can say what each row compares against.
 
-## Tier 4 — Stretch / awe (only after S3 — Jan)
+## Tier 4 — Stretch / awe (only after S3; opened by the leader, one rung at a time — docs/11)
 
 | ID | Rung | Owner | Deps | Acceptance | Est | Status |
 |---|---|---|---|---|---|---|
@@ -104,6 +108,14 @@ R-31 speed 0.5–4× · R-32 keyboard shortcuts · R-33 glossary overlay · R-34
 R-35 one-page PDF report · R-36 `--profile` timing pane · R-37 multi-world gallery.
 Acceptance for every QoL rung: *a judge uses it in the demo without being told it exists, and the
 90-second run does not get slower.* Owner G. All `[ ]`, none ranked above tier 2.
+
+## The final rung
+
+| ID | Rung | Owner | Deps | Acceptance (falsifiable) | Est | Status |
+|---|---|---|---|---|---|---|
+| R-38 | **final pack & freeze** — the end rung: submission package + learning packs + rehearsal + tag (`docs/09` steps 1–4) | I (with every seat's `FINAL`) | S3 passed (or the leader calls WRAP earlier) | `docs/09` step 3 checklist ticked; `bbx report-check` exits 0; `demo-out/90s.mp4` ≤ 90 s; `docs/learn/*.pdf` exist for every seat; `v<date>` tag pushed; **one** link submitted | M | [ ] |
+
+**R-38 is the last rung.** When it is `[x]` the ladder is done; after that only a demo-breaking fix or a README link changes. The ladder stays open for the future through **Parking** (R-40+) — the leader appends and opens a stage (docs/11).
 
 ## Parking (unplaced ideas)
 **Rule:** a new idea never edits an existing rung. Append it here with the next free ID (R-40+), one

@@ -6,7 +6,7 @@ Do this now, in order. Do not ask questions before step 3; if something is still
 1. Clone:
    git clone https://github.com/RioluMeltan/MTTWorldModel && cd MTTWorldModel
    (if you already have it: git checkout main && git pull --rebase)
-2. Read, in this order: AGENTS.md · docs/00-BRIEF.md · docs/01-PRINCIPLES.md · docs/02-CONTRACTS.md · docs/03-LADDER.md (your rungs are the owner-B ones) · docs/05-EVALUATION.md · docs/adr/0001-hidden-world-family.md · .agents/skills/rung/SKILL.md · .agents/skills/domain/SKILL.md
+2. Read, in this order: AGENTS.md · docs/00-BRIEF.md · docs/01-PRINCIPLES.md · docs/02-CONTRACTS.md · docs/03-LADDER.md (your rungs are the owner-B ones) · docs/05-EVALUATION.md · docs/adr/0001-hidden-world-family.md · docs/11-ROADMAP.md (the gate order and your whole queue) · .agents/skills/rung/SKILL.md · .agents/skills/domain/SKILL.md
 3. Check the boot: `uv sync && uv run pytest -q && uv run bbx verify` → expect 19 passed and 9 modules listed as stub. If not green, stop and report the error.
 4. Append to progress/codex-b.md: `JOIN <your name> <UTC time> reading done`
 5. Claim and build your first rung R-01 (sim-core):

@@ -32,6 +32,7 @@ the truth is put next to the inference.
 | `docs/08-OPEN-QUESTIONS.md` | every decision still pending, with the default we built on |
 | `docs/09-WRAP-UP.md` | the end protocol (freeze → merge → eval → tag → submission) |
 | `docs/10-DOMAIN-OPTIONS.md` | the world-domain candidates scored, for the team's decision |
+| `docs/11-ROADMAP.md` | gate-by-gate roadmap from boot to the last rung (R-38): what opens a stage, who opens it, what each seat does next |
 | `docs/RESULTS.md` | generated numbers — the only place a slide number may come from |
 | `docs/adr/` | decisions that changed a contract or the direction |
 | `prompts/` | what to paste to each seat: `01-start-codex-a.md` (generalist), `02-start-codex-b.md` (physics), `03-sync.md`, `04-end.md`, `opencode/` (the user's machine: module prompts + run guide) |
