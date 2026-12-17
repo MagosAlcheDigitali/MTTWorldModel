@@ -34,6 +34,11 @@ pre-recorded backup `demo-out/90s.mp4` on the desktop. Total ≤ 1:30.
 1. "It picks the probe that splits the remaining worlds most."
 2. "Two worlds explain everything, and nothing it is allowed to do can separate them."
 3. "The numbers are its error, not ours."
+4. "It is a world you can probe — and that changes and responds."
+
+**Judge-facing vocabulary to echo** (the track page's own words, 17 Dec 2026): *interactive and
+consistent* · *complete pipeline, demoable live* · *a real use for it*. Do not say "Bayesian
+posterior" before the judge has seen the bar chart move; say "it keeps every world that still fits".
 
 ## If it breaks on stage
 1. `demo-out/90s.mp4` (recorded from a green run at S2) plays; say the same sentences over it.

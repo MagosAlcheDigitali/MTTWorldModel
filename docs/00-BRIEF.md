@@ -58,6 +58,29 @@ they must beat the analytic baseline on a metric, or they are reported honestly 
 posterior · predict a probe never run · "cannot distinguish; give me one sensor" · hidden change →
 notice → recover · open the box.
 
+## The track in its own words (site screenshots, 17 Dec 2026)
+- **Track 01 — World Model AI:** *"Beyond words: AI that understands and generates worlds you can
+  step into, that change and respond."*
+- **What it covers:** 3D scenes and video from text/images · physics and environment simulation that
+  predicts what happens next · agents that learn and act in virtual worlds · games, simulation
+  training and digital twins.
+- **What judges look for:** **Is the world interactive and consistent? Is the pipeline complete and
+  demoable live? Is there a real use for it?**
+- **Tools they expect:** 3D generative models · video generation · Unreal / Unity / three.js ·
+  physics engines · reinforcement learning.
+- **Their example projects:** text→playable multiplayer 3D scene · robot simulation playground · a
+  game world that reacts to players.
+
+**Where we sit in that vocabulary.** Our core is a 2D hidden-physics board — a deliberate reduction
+of "an environment that predicts what happens next": same inference problem, ~1000× cheaper
+rollouts, every claim measurable. What must be legible on stage: (a) the board is a *world you can
+probe and that changes and responds* (R-13 is that phrase); (b) the forward model is a physics
+engine we wrote (R-01), not a call into a black box; (c) the three.js box with a lid (R-26) is the
+same rung in their vocabulary — the first thing to pull forward if S2 lands early; (d) "interactive
+and consistent" = the judge builds and seals (R-09) + the unseen probe is predicted before it runs
+(R-10); "demoable live" = the S2 gate; "real use" = the R-27 anchor + C3's "which sensor should I
+install?".
+
 ## Evidence (filled ONLY from `docs/RESULTS.md`)
 | Claim | Metric | Value | Where |
 |---|---|---|---|

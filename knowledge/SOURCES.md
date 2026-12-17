@@ -13,7 +13,7 @@ Every entry: what it already does → what we may claim. Read before writing a "
 | K6 | Active Valve Probing for Sparse-Sensor Leak Localization — IEEE 11670453 | active probes + sparse sensors localize hidden leaks | the real-world anchor is genuine (inspection, sparse sensing); we are not doing leak localization |
 | K7 | EPANET (epa.gov/water-research/epanet) · K8 WNTR (pypi.org/project/wntr, github.com/USEPA/WNTR) | open hydraulic simulation of water networks | the second-domain option if we go water (R-21 uses the resistor analogue instead) |
 | K9 | Coupled modeling framework for proactive design of debris-flow barrier placements — Scientific Reports 2025 (nature.com/articles/s41598-025-15290-4) | the old RUNOUT idea is already taken | RUNOUT is not our project |
-| K10 | neXus × Hackbridge 2027 — nexushk.tech/university | track, judges, dates | the judge's three questions (interactive & consistent world; complete, live pipeline; real use) |
+| K10 | neXus × Hackbridge 2027 — nexushk.tech/university + World Model track page (screenshots, 17 Dec 2026) | track page: "worlds you can step into, that change and respond"; covers 3D scenes/video, physics & environment simulation, agents in virtual worlds, games/digital twins; tools 3D generative models, video generation, Unreal/Unity/three.js, physics engines, RL; ideas: text→playable multiplayer 3D scene, robot simulation playground, game world that reacts to players | the judge's three questions (interactive & consistent world; complete, live pipeline; real use) — restated in docs/00-BRIEF.md §"The track in its own words" |
 
 ## The three judge questions, restated as repo rules
 1. *Is the world model interactive and consistent?* → R-09 (judge builds + seals), R-10 (unseen probe
