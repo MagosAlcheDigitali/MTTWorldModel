@@ -16,7 +16,8 @@ stage 0 boot ──S1 gate──▶ stage 1 core loop ──S1 gate──▶ sta
 
 ## The self-sustaining loop (read this first)
 
-1. **Read the `STATE` line** at the top of `docs/03-LADDER.md` — it names the open stage, the gate
+1. **Sync first** (`git fetch origin && git status -sb`; behind → `git pull --rebase`), then **read the
+   `STATE` line** at the top of `docs/03-LADDER.md` — it names the open stage, the gate
    just passed and the next gate. Any seat may update it, only in the way below. *(Async: the three
    seats work on different clocks — a clone can lag a claim or a merge. Fetch first, and read
    `docs/07-WORKFLOW.md` §Asynchronous working: a claimed dep is `BLOCKED`, not yours to build.)*

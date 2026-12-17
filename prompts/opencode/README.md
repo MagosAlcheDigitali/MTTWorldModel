@@ -47,7 +47,7 @@ After p2 the O queue continues with R-16 → R-17 → R-18 (stage 3, opens after
 then the leader may reassign. The gate order and the full per-seat queue are in `docs/11-ROADMAP.md`:
 do not start a rung from a stage the leader has not opened.
 
-**Async:** before starting a prompt, `git fetch origin && git pull --rebase` and check
+**Sync-first:** before starting a prompt, and again before committing/merging, `git fetch origin && git status -sb` (behind → `git pull --rebase`) and check
 `origin/main:progress/<seat>.md` for a `CLAIM` on your rung — a dep may be claimed and not yet merged;
 that is a `BLOCKED` line, not a reason to build it yourself (docs/07 §Asynchronous working).
 

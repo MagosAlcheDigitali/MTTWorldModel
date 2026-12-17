@@ -68,6 +68,11 @@ Do not start a rung whose deps are `[ ]`; do not "temporarily stub" another owne
 **Tests** — nobody edits another owner's test file; nobody deletes or loosens a test.
 
 ## The opencode seat (this machine, `O`)
+*One checkout, two writers:* OpenCode works in this folder on its branch, and the integrator writes
+docs here too — so the integrator always `git checkout main` before committing docs, and never resets
+a branch that has uncommitted work. If the tree is on a feature branch when you (the integrator)
+start, switch to `main` first; after a PR merges, `git checkout main && git pull` and leave the tree
+on `main`.
 OpenCode v2.5.1, model `deepseek/deepseek-flash`, session `bbx-inference`, working dir this repo.
 Run it from PowerShell (see `prompts/opencode/README.md` for the exact command). Rules:
 one **module prompt** per run (R-03 + R-05 together = one module; OpenCode re-plans per prompt, so
@@ -104,6 +109,12 @@ The three seats are on three machines with different working hours; **nothing is
 A clone is a snapshot: a rung may be claimed, half-built on a branch, or merged while you still see
 `[ ]`. Treat the sync slots as heartbeats (fetch, rebase, verify, pick), never as barriers, and never
 wait for another seat to be at a keyboard.
+- **Sync-first, every time.** `git fetch origin && git status -sb` before each of: ① claiming a rung
+  ② the first edit of a file ③ opening a PR ④ merging (it must not show `behind`) ⑤ after any long
+  agent run (> ~10 min) ⑥ before an eval/demo that writes `docs/RESULTS.md` or `demo-out/` ⑦ before
+  ticking a ladder row. If it says `behind N` → `git pull --rebase` → `uv run pytest -q` → re-read the
+  STATE line and your rung's acceptance cell (a changed acceptance cell is the new spec; a changed
+  contract invalidates your local design until you rebase).
 - **Fetch before you decide.** `git fetch origin`, then read the ladder from `origin/main` — not
   from your working copy.
 - **A claim is not a merge.** `[ ]` in your clone + a `CLAIM R-xx` line in
