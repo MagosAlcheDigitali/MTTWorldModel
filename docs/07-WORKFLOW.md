@@ -74,8 +74,11 @@ reviews `git diff`, runs `uv run pytest -q && uv run bbx verify`, then pushes. T
 expert: they read and own the posterior/selector maths, not just the diff.
 
 ## Sync cadence (three machines, no shared filesystem)
-**MVP sprint (17–28 Dec): three points a day, 09:30, 14:00, 21:00 HKT. After the MVP: 12:00 and
-20:00.** At each one, every seat does exactly this
+**MVP sprint (17–28 Dec, every calendar day incl. weekends): three points a day, 09:30, 14:00 and
+21:00 HKT. After the MVP (29 Dec–21 Jan): 12:00 and 20:00.** The clock is the heartbeat, not the only
+trigger — also sync before starting a new rung, before opening a PR, and whenever `main` has moved.
+A slot nobody is awake for is simply skipped (say so in the next `SYNC` line). At each one, every
+seat does exactly this
 (`prompts/03-sync.md`, also as the `sync` skill):
 1. `git fetch origin && git checkout main && git pull --rebase && git checkout -`
 2. `uv sync && uv run pytest -q` — must be green; if not, stop and report, do not "fix" it.
