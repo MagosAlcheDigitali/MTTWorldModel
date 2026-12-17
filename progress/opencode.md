@@ -2,3 +2,7 @@
 
 # grammar: JOIN / CLAIM / DONE / BLOCKED / SYNC / NOTE / FINAL
 # prompts: prompts/opencode/p1-belief-selectors.md (R-03 + R-05), then p2-identifiability.md (R-11 + R-12)
+CLAIM R-03 2026-12-17T05:13:49Z
+CLAIM R-05 2026-12-17T05:13:49Z
+DONE R-03 2026-12-17T05:15:03Z 83ae9ee pytest -q 32 passed
+DONE R-05 2026-12-17T05:15:03Z ec1152c pytest -q 32 passed
