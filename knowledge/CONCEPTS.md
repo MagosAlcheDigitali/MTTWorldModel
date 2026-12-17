@@ -1,7 +1,9 @@
 # CONCEPTS — what each seat must be able to explain (and, at WRAP, teach back)
 
-Every row: a **plain-language hook a senior high school student can follow** + where it bites in the
-repo. At each WRAP (`docs/09` step 4) each seat's rows become a PDF in `docs/learn/` written to that
+Allocation is **by expertise, not by file ownership** — at the pitch the ML person covers the AI and
+computer-science aspects, the physics person the simulation, the generalist the product surface, the
+integrator the evaluation. Every row: a **plain-language hook a senior high school student can follow**
++ where it bites in the repo. At each WRAP (`docs/09` step 4) each seat's rows become a PDF in `docs/learn/` written to that
 standard: definition in words first, one worked numeric example, three self-test questions with
 answers, ≤ 8 pages, no unexplained acronym.
 

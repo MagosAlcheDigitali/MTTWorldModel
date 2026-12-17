@@ -8,14 +8,14 @@ A doubt goes here, not into a redesign. **Answered 17 Dec** by the user unless m
 | Q1 | Deadline | **MVP due Mon 28 Dec 2026**; submission-ready Sun 27 Dec, freeze after. Semi-final 22–24 Jan 2027 (Guangzhou). Qualifier detail beyond the date is unknown. | **answered** — the ladder is re-paced (ADR-0004) |
 | Q2 | Hidden-world domain | **Team decision pending** — options scored in `docs/10-DOMAIN-OPTIONS.md` (recommendation: B = 2D board + 3D presentation). Repo currently assumes A (ADR-0001). Decide by **19 Dec** if changing (after that, B's rungs are re-work). | **open — team** |
 | Q3 | GitHub repo | `https://github.com/RioluMeltan/MTTWorldModel`, public, MIT (`LICENSE`) | **settled** |
-| Q4 | People, expertise, GPUs | **User = ML expert** (owns inference, `O` seat via OpenCode, RTX 5070) · **generalist** (Codex, `G`, RTX 3080) · **physics** (Codex, `B`, RTX 4080). One GPU each → tier-3 learned rungs (R-17/R-18) realistic in **January**, not before the MVP. | **answered** (ADR-0005) |
+| Q4 | People, expertise, GPUs | **User = ML expert** (owns inference, `O` seat via OpenCode, RTX 5070) · **generalist** (Codex, `G`) · **physics** (Codex, `B`). GPUs: the two teammates' 3080/4080 are believed **swapped** from the first record (generalist 4080 / physics 3080); the user is fine either way and **the stronger machine may run physics**. Tier-3 learned rungs (R-17/R-18) are realistic in **January**, not before the MVP. **Expertise, not GPU, drives the pitch and the learning packs** — the ML person covers the AI + CS aspects. | **answered** (ADR-0005) |
 | Q5 | Track | **World Model** | answered |
 | Q6 | Team size | 3 confirmed; **a 4th is possible, not confirmed**. Nothing depends on it — a new person needs a new seat column first (docs/02-CONTRACTS.md). | open, non-blocking |
 | Q7 | Name | **BLACK BOX** in the write-up/UI; repo is `MTTWorldModel` | settled |
 | Q8 | Repo visibility + licence | **public**, **MIT** | settled (`LICENSE` added; flip visibility on GitHub — only the user can) |
 | Q9 | Physical hardware box (R-22) | no before the MVP; decide in January / during the in-person days | open, non-blocking |
 | Q10 | Probe space + sensor channels | frozen at **27 probes / 3 channels** — it defines identifiability (C3); change is an ADR + re-run eval | frozen |
-| Q11 | What the qualifier wants | assume **repo link + video + short write-up** (`docs/09-WRAP-UP.md` produces all three) | assumed |
+| Q11 | What the qualifier wants | **all three** — repo link + video + short write-up (`docs/09-WRAP-UP.md` step 3 produces all three); the organiser is ambiguous | **answered** |
 | Q12 | Who pushes to GitHub | the user (account owner). The integrator commits locally and prints the command; teammates push their own branches. | settled |
 | Q13 | **Concepts / learning material** | every seat's technical concepts must be learnable without notes: list in `knowledge/CONCEPTS.md`, per-seat PDFs at each WRAP in `docs/learn/` — explained so a senior high school student can follow (docs/09 step 4). | **answered — required** |
 

@@ -6,3 +6,5 @@
 2026-12-17T12:10Z ANSWERS recorded (docs/08): MVP due 28 Dec; user=ML via OpenCode seat O; generalist=codex-a (G); physics=codex-b (B); GPUs 5070/3080/4080; public repo + MIT (LICENSE added); 4th teammate possible, non-blocking; probes frozen at 27.
 2026-12-17T12:10Z DOCS: ADR-0004 (MVP 28 Dec, supersedes 0003), ADR-0005 (four seats; integrator writes no code), docs/10-DOMAIN-OPTIONS.md (7 options scored, recommendation B), seats remapped A→O / I(code)→G across LADDER + CONTRACTS + AGENTS + WORKFLOW, prompts/01 rewritten for the generalist (first rung R-08), prompts/opencode/ README + p1 (R-03+R-05) + p2 (R-11+R-12), knowledge/CONCEPTS.md, docs/learn/README.md, prompts/05-learn-packs.md, progress/opencode.md.
 2026-12-17T12:10Z NOTE: from here the integrator seat writes no code. Code goes through OpenCode (O), codex-a (G), codex-b (B).
+
+2026-12-17T12:40Z ANSWERS: GPUs believed swapped (generalist 4080 / physics 3080) — either fine, stronger may run physics; pitch + learning packs allocated by expertise (ML person = AI + CS). Q11 = all three deliverables. Updated docs/08, knowledge/CONCEPTS.md, docs/09.
